@@ -132,7 +132,7 @@ footer a{color:var(--ink-2)}
     <div class="meta">
       <span>App: <b>Daily Tenure (Android)</b></span>
       <span>Effective: <b>October 28, 2026</b></span>
-      <span>Last updated: <b>October 28, 2026</b></span>
+      <span>Last updated: <b>December 5, 2026</b></span>
       <span>Developer: <b>Dr. Anant Mali</b></span>
       <span>Contact: <a href="mailto:dailytenure@gmail.com"><b>dailytenure@gmail.com</b></a></span>
     </div>
@@ -187,8 +187,10 @@ footer a{color:var(--ink-2)}
         <ul>
           <li>Habits, goals, streaks, notes and completion history</li>
           <li>Weekly planner entries and schedules</li>
-          <li>Health logs: steps, water intake, sleep, height, weight, blood sugar and blood pressure history</li>
-          <li>Profile details, such as your name, an optional profile photo, birth date and blood group</li>
+          <li>Health logs: steps, walking sessions, water intake, sleep, height, weight, waist, blood sugar and blood pressure history</li>
+          <li>Medication details: medicine names, doses, the reason you take them, schedules, meal timing, pill stock and your "taken" history</li>
+          <li>Lists, to-do items and workout timer settings</li>
+          <li>Profile details, such as your name, an optional profile photo, birth date, gender and blood group, and, if you choose to add them, health conditions, allergies, current medications, an emergency contact and your doctor's name</li>
           <li>Reminder settings, such as times, alarm sound (ringtone) and vibration preferences</li>
           <li>App Lock settings (PIN, password or biometric option)</li>
         </ul>
@@ -196,6 +198,7 @@ footer a{color:var(--ink-2)}
         <ul>
           <li><strong>Step count:</strong> if you grant the Physical Activity permission, the App reads your device's step counter sensor to show your steps. This data is processed on your device.</li>
           <li><strong>Profile photo:</strong> if you choose a photo, the App reads only the image you select through the Android system picker. It does not browse your gallery.</li>
+          <li><strong>Announcement identifier:</strong> to deliver app announcements and roadmap updates, Google Firebase Cloud Messaging creates a random installation identifier and a push token for your copy of the App. It is not linked to your name, email or any data you enter in the App.</li>
           <li><strong>Biometrics:</strong> if you enable fingerprint or face unlock for App Lock, authentication is performed entirely by the Android operating system. The App never receives, reads, stores or transmits your fingerprint or face data. It only receives a "success" or "failure" result.</li>
         </ul>
         <h3>C) Information we do not collect</h3>
@@ -207,12 +210,15 @@ footer a{color:var(--ink-2)}
         <dl class="perm">
           <div><dt>Internet and network state</dt><dd>To download fonts and to upload or restore backups when you use Google Drive.</dd></div>
           <div><dt>Physical activity (activity recognition)</dt><dd>To read the step counter sensor for step tracking and health statistics.</dd></div>
-          <div><dt>Notifications</dt><dd>To show habit, planner and water reminders. Android 13 and later asks you at runtime.</dd></div>
+          <div><dt>Notifications</dt><dd>To show habit, planner, water and medication reminders, and app announcements. Android 13 and later asks you at runtime.</dd></div>
+          <div><dt>Full-screen notifications (use full screen intent)</dt><dd>To show the medication and water alarm page over your lock screen when you choose "Alarm me", so you can tap Taken or Snooze.</dd></div>
           <div><dt>Vibrate</dt><dd>To vibrate when a reminder or timer alert fires.</dd></div>
           <div><dt>Run at startup (receive boot completed)</dt><dd>To re-schedule your reminders after the phone restarts or the App updates.</dd></div>
           <div><dt>Exact alarms (schedule exact alarm / use exact alarm)</dt><dd>To make sure reminders fire at the exact time you set.</dd></div>
           <div><dt>Biometric / device authentication</dt><dd>Optional. Used only for the App Lock feature, through Android's secure system prompt.</dd></div>
           <div><dt>Foreground service / health foreground service</dt><dd>Used to track steps and health metrics reliably in the background while the App is not open.</dd></div>
+          <div><dt>Foreground service (media playback)</dt><dd>Used only while a medication or water alarm is ringing, so the alarm sound keeps playing until you respond. It does not play or access any other media.</dd></div>
+          <div><dt>Ignore battery optimisations</dt><dd>Optional. Lets you allow the App to run without battery restrictions from the Permissions screen, so reminders, alarms and step tracking aren't stopped by battery saver. You decide in the system dialog.</dd></div>
           <div><dt>Wake lock</dt><dd>Used briefly so reminders and alarms can fire at the correct time even if the screen is off.</dd></div>
           <div><dt>Advertising ID related permissions</dt><dd>These permissions are present because of Google libraries. The App does not collect, use or share your Advertising ID for tracking or advertising purposes.</dd></div>
           <div><dt>Google Play license check</dt><dd>Used to verify the App was installed from the Google Play Store.</dd></div>
@@ -230,6 +236,8 @@ footer a{color:var(--ink-2)}
           <li>Protecting the App with your chosen App Lock</li>
           <li>Creating, uploading and restoring backups at your request</li>
           <li>Exporting reports (for example PDF or image files) that you ask the App to create</li>
+          <li>Creating walk and summary share cards when you tap Share</li>
+          <li>Delivering app announcements and roadmap updates</li>
         </ul>
         <p>We do not use your information for advertising, profiling or marketing.</p>
       </section>
@@ -260,6 +268,7 @@ footer a{color:var(--ink-2)}
           <thead><tr><th>Service</th><th>Purpose</th><th>Privacy policy</th></tr></thead>
           <tbody>
             <tr><td data-l="Service">Google Play Services (Fonts, Sign-In, Authorization)</td><td data-l="Purpose">Font download; Google sign-in for Drive backup</td><td data-l="Privacy policy"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td></tr>
+            <tr><td data-l="Service">Google Firebase Cloud Messaging</td><td data-l="Purpose">Delivering app announcements and roadmap updates (installation identifier and push token only)</td><td data-l="Privacy policy"><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td></tr>
             <tr><td data-l="Service">Google Drive</td><td data-l="Purpose">Optional cloud backup</td><td data-l="Privacy policy"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td></tr>
           </tbody>
         </table>
@@ -270,6 +279,8 @@ footer a{color:var(--ink-2)}
         <p>We do not sell, rent, trade or share your personal information with anyone. Your information is disclosed only:</p>
         <ul>
           <li>To the cloud service you choose (Google Drive), at your direction</li>
+          <li>To Google Firebase, only the installation identifier and push token needed to deliver announcements</li>
+          <li>To any app you choose when you share a walk card, summary card or report. These can include your name, profile photo and activity or health details, and once shared they are handled under that app's own policies</li>
           <li>If required by law, although we hold no user data on our own servers to disclose</li>
         </ul>
       </section>
@@ -340,7 +351,7 @@ footer a{color:var(--ink-2)}
 
       <section id="international">
         <h2>International users</h2>
-        <p>The App works on your device and does not transfer your data to our servers. If you use Google Drive, your backup files are handled by Google and may be stored in other countries under its own policies.</p>
+        <p>The App works on your device and does not transfer your data to our servers. If you use Google Drive, your backup files are handled by Google, and Firebase Cloud Messaging processes the announcement identifier on Google's servers. Both may be stored in other countries under Google's own policies.</p>
       </section>
 
       <section id="changes">
