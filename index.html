@@ -386,7 +386,7 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
       <button class="tab" role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1">Plan</button>
       <button class="tab" role="tab" id="t-meds" aria-controls="p-meds" aria-selected="false" tabindex="-1">Medication</button>
       <button class="tab" role="tab" id="t-lists" aria-controls="p-lists" aria-selected="false" tabindex="-1">Lists</button>
-      <button class="tab" role="tab" id="t-timer" aria-controls="p-timer" aria-selected="false" tabindex="-1">Workouts</button>
+      <button class="tab" role="tab" id="t-timer" aria-controls="p-timer" aria-selected="false" tabindex="-1">Fitness</button>
       <button class="tab" role="tab" id="t-achievements" aria-controls="p-achievements" aria-selected="false" tabindex="-1">Achievements</button>
     </div>
 
@@ -405,15 +405,19 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
 
     <div class="panel" role="tabpanel" id="p-plan" aria-labelledby="t-plan" hidden>
       <div>
-        <h3>Time-block your day for peak productivity</h3>
-        <p>See your day as a timeline from wake-up to wind-down. Fill the gaps with tasks and notes, and watch each task fill up as time passes.</p>
+        <h3>Time-block your day, then see it all at once</h3>
+        <p>Two views of the same plan. The Timeline shows your day hour by hour, from wake-up to wind-down, with a live marker for right now. All Plans lists everything still to do and everything you've finished.</p>
         <ul class="ticks">
-          <li><span><b>Plan any free slot</b> with a start time and duration, once, daily or on chosen days</span></li>
-          <li><span><b>Live timeline</b> that shows where you are right now and how much time is left</span></li>
+          <li><span><b>Day strip</b> to jump between days, with each task marked Completed or Skipped</span></li>
+          <li><span><b>Plan this slot</b> in any free gap: once, daily, on weekdays or on days you choose</span></li>
+          <li><span><b>All Plans</b> shows what's next and how many repeats are coming up</span></li>
           <li><span><b>Reminders per task</b> at the start or end time, with a global on/off switch</span></li>
         </ul>
       </div>
-      <div class="shots"><div class="phone"><img src="images/planner.webp" alt="Plan timeline for Saturday with Wake up, Morning Walk, Workout, Meet and Wind down, and free gaps you can plan" width="577" height="1280" loading="lazy"></div></div>
+      <div class="shots">
+        <div class="phone"><img src="images/plan-timeline.webp" alt="Plan Timeline for Sunday, December 6: Wake up, Morning Walk, Workout and Team stand-up completed, a live 3:01 PM marker with a 2 hour 29 minute gap to plan, and a Grocery trip starting soon" width="780" height="1688" loading="lazy"></div>
+        <div class="phone"><img src="images/plan-all.webp" alt="All Plans view with 42 pending plans such as Grocery trip today, Read 30 minutes daily, Morning Walk, Workout on Monday and Thursday, Team stand-up on weekdays, and 29 completed" width="780" height="1688" loading="lazy"></div>
+      </div>
     </div>
 
     <div class="panel" role="tabpanel" id="p-meds" aria-labelledby="t-meds" hidden>
@@ -431,21 +435,25 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
 
     <div class="panel" role="tabpanel" id="p-lists" aria-labelledby="t-lists" hidden>
       <div>
-        <h3>Lists that keep up with you</h3>
-        <p>Personal, work and grocery lists in one place. Add quantities, set a market-trip date, and jump through long lists with the A–Z index.</p>
+        <h3>Lists and notes, clean and quick</h3>
+        <p>A minimal list view with filters on top: All, Today and Upcoming. Make as many lists as you like, and keep quick notes one tap away.</p>
         <ul class="ticks">
-          <li><span><b>Grocery lists</b> with quantities and units, like 2 kg rice or 1 pack pickle</span></li>
-          <li><span><b>Completed items</b> move to the bottom so what's left stays on top</span></li>
-          <li><span><b>Sort and reorder</b> by due date, name or last change</span></li>
+          <li><span><b>All, Today and Upcoming</b> filters, with overdue items shown in red</span></li>
+          <li><span><b>Notes</b> with pins, a quick Write a note line, and tick-off when done</span></li>
+          <li><span><b>Grocery lists</b> with quantities, a market-trip date and one-tap sharing</span></li>
+          <li><span><b>Completed items</b> fold away under each list, so what's left stays on top</span></li>
         </ul>
       </div>
-      <div class="shots"><div class="phone"><img src="images/lists.webp" alt="Grocery list with pending and completed items, a market-trip date and an alphabet index" width="539" height="1280" loading="lazy"></div></div>
+      <div class="shots">
+        <div class="phone"><img src="images/lists-all.webp" alt="Lists with All, Today, Upcoming and Notes filters, and Personal, Work and Grocery lists with dates, an overdue meeting in red and grocery items with quantities" width="780" height="1688" loading="lazy"></div>
+        <div class="phone"><img src="images/lists-notes.webp" alt="Notes view with a Write a note line, pinned notes like Gym plan for December, other notes with dates, and a ticked-off note" width="780" height="1688" loading="lazy"></div>
+      </div>
     </div>
 
     <div class="panel" role="tabpanel" id="p-timer" aria-labelledby="t-timer" hidden>
       <div>
         <h3>Workouts and timers, together</h3>
-        <p>One Workout page for your gym routines and your timers. Start a workout with the timer and it logs every round for you, or log your sets yourself. Pomodoro, AMRAP, For Time, EMOM, Tabata and Mix are one tap away.</p>
+        <p>One Fitness tab for your gym routines and your timers. Start a workout with the timer and it logs every round for you, or log your sets yourself. Pomodoro, AMRAP, For Time, EMOM, Tabata and Mix are one tap away.</p>
         <ul class="ticks">
           <li><span><b>Timer-guided workouts</b> that call out each exercise and save the result automatically</span></li>
           <li><span><b>16 ready-made sets</b>, including 5 dumbbell workouts, all editable</span></li>
@@ -485,7 +493,7 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
         <h2>Train hard.<br><em>The log writes itself.</em></h2>
         <p class="lede" style="margin-top:22px">Start a workout with the timer and Daily Tenure calls out every exercise, runs your rest, and saves the whole session when you finish. Prefer to count your own sets? Log them yourself, with your last weights right there.</p>
         <ul class="ticks">
-          <li><span><b>Workouts and Timers</b> on one page, with today's workout ready to start</span></li>
+          <li><span><b>Workouts and Timers</b> together in the Fitness tab, with today's workout ready to start</span></li>
           <li><span><b>Nothing to fill in</b> when the timer runs: every finished round is logged</span></li>
           <li><span><b>Rest between exercises</b> on its own screen, with the next move's tip</span></li>
           <li><span><b>Light and Black</b> looks that follow your phone's dark mode</span></li>
