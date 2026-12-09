@@ -210,6 +210,11 @@ section{padding:112px 0}
 .facts h3{font-size:1.1rem;margin-bottom:6px}
 .facts p{color:var(--ink-2);font-size:.97rem}
 .facts .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;vertical-align:1px}
+.gdata{margin-top:40px;background:#fff;border-radius:24px;padding:26px 30px;box-shadow:0 18px 40px -30px rgba(76,46,140,.45)}
+.gdata h3{font-size:1.1rem;margin-bottom:8px}
+.gdata p{color:var(--ink-2);font-size:.95rem}
+.gdata p+p{margin-top:10px}
+.gdata a{text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- widgets ---------- */
 .widgets-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -672,6 +677,11 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
         <div><h3><span class="dot" style="background:var(--ink)"></span>App lock</h3><p>Fingerprint, face unlock or a PIN every time the app opens.</p></div>
         <div><h3><span class="dot" style="background:var(--teal)"></span>Clear permissions</h3><p>See and manage step tracking, notifications, alarms and background access in one screen.</p></div>
       </div>
+      <div class="gdata" id="google-data">
+        <h3>How Daily Tenure uses your Google data</h3>
+        <p>Daily Tenure uses Google Sign-In only for optional Google Drive backup. It asks for Google's limited <strong>drive.file</strong> permission, so it can only see and manage the "Daily Tenure Backup" folder and the backup files it creates itself. Backups go straight from your phone to your own Google Drive. We never receive a copy and cannot read your backups. You can disconnect at any time in the app, or remove access in your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account permissions</a>.</p>
+        <p>Daily Tenure's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Read the full <a href="privacy.html#cloud">Privacy Policy</a>.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -731,7 +741,7 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
       <details><summary>Can I share my walking sessions on social media?</summary><p>Yes. Every walking session, automatic or added by you, has a Share button that creates a card with your stats, pace, distance and profile badge, ready for Instagram, WhatsApp, Facebook or stories.</p></details>
       <details><summary>How do walking sessions work?</summary><p>The step counter notices when you start walking and records a session in the background once you pass your minimum steps. You choose that minimum and how long a break can be. You can also add a walk yourself with your own steps, distance and duration.</p></details>
       <details><summary>Can I track my blood pressure and blood sugar history?</summary><p>Yes. There are dedicated screens for blood pressure, blood sugar, weight, height, waist and BMI, each with a full history, trends and PDF export.</p></details>
-      <details><summary>How does Google Drive backup work?</summary><p>You sign in with your Google account and Daily Tenure creates a Daily Tenure Backup folder in your own Drive. It saves backups there and can't open any of your other files.</p></details>
+      <details><summary>How does Google Drive backup work?</summary><p>You sign in with your Google account and Daily Tenure creates a Daily Tenure Backup folder in your own Drive. It uses Google's limited drive.file permission, so it saves backups there and can't open any of your other files. Backups go directly to your Drive and are never sent to us. See the <a href="privacy.html#cloud">Privacy Policy</a> for details.</p></details>
       <details><summary>Why does the app need permission for alarms and reminders?</summary><p>It lets medication alarms, habit reminders and plan reminders ring at the exact minute, even when your phone is idle or in battery saver.</p></details>
       <details><summary>Can I lock the app to protect my privacy?</summary><p>Yes. Turn on App Lock in Settings to require your fingerprint, face unlock or a PIN each time the app opens.</p></details>
     </div>
