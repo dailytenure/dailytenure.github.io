@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help and FAQ | Daily Tenure</title>
+<meta name="theme-color" content="#FAF8FD">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17122B; --ink-2:#3A3452; --muted:#625C78;
+  --paper:#FAF8FD; --lilac:#EFE7F7; --lilac-2:#E2D6F0;
+  --green:#12B886; --blue:#1E6FE0; --navy:#0B2246; --violet:#6B4BB8;
+  --coral:#F0543C; --teal:#0F6B63;
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --body:"Figtree", system-ui, sans-serif;
+  --wrap:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.04;letter-spacing:-.025em;font-weight:800}
+h2{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+h3{font-size:1.35rem;letter-spacing:-.015em;font-weight:700;line-height:1.2}
+p.lede{font-size:1.15rem;color:var(--ink-2);max-width:60ch}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1rem;text-decoration:none;border-radius:999px;padding:14px 24px;transition:transform .15s ease, background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-play{background:var(--ink);color:#fff}
+.btn-play:hover{background:#2B2447}
+.btn-play svg{width:20px;height:20px}
+.btn-play small{display:block;font-size:.68rem;font-weight:500;opacity:.75;line-height:1}
+.btn-play span{line-height:1.1}
+.btn-ghost{color:var(--ink);padding-left:6px;padding-right:6px}
+.btn-ghost:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(250,248,253,.86);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid rgba(23,18,43,.06)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.brand img{width:auto;height:32px}
+.nav ul{display:flex;gap:20px;list-style:none;margin-left:auto}
+.nav ul a,.nav .btn-play,.brand{white-space:nowrap}
+.nav ul a{text-decoration:none;font-weight:500;font-size:.92rem;color:var(--ink-2)}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn-play{padding:10px 18px;font-size:.9rem}
+.menu-btn{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;border-radius:12px;cursor:pointer}
+.menu-btn span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;border-radius:2px}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 96px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--lilac);color:var(--violet);font-weight:600;font-size:.9rem;padding:7px 14px;border-radius:999px;margin-bottom:26px}
+.hero h1{font-size:clamp(2.5rem,4.7vw,4rem);font-weight:800}
+@media (min-width:1021px){.hero h1 span{white-space:nowrap}}
+.hero h1 span{display:block}
+.hero h1 span:nth-child(2){color:var(--ink-2)}
+.hero h1 span:nth-child(3){color:var(--muted)}
+.hero .lede{margin:28px 0 34px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.hero-note{margin-top:22px;font-size:.92rem;color:var(--muted)}
+
+.ring-stage{position:relative;width:min(560px,100%);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.ring-stage svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-track{stroke:var(--lilac-2)}
+.ring-fill{stroke:var(--green);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ringDraw 2.2s cubic-bezier(.65,0,.25,1) .35s forwards}
+@keyframes ringDraw{to{stroke-dashoffset:.02}}
+.phone{position:relative;background:var(--ink);padding:8px;border-radius:40px;box-shadow:0 40px 70px -28px rgba(76,46,140,.45),0 12px 24px -12px rgba(23,18,43,.25)}
+.phone img{border-radius:32px;background:#EFE7F7}
+.ring-stage .phone{width:52%;transform:translateY(2%)}
+.ring-chip{position:absolute;right:2%;top:16%;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 18px 40px -18px rgba(18,184,134,.55);font-size:.85rem;line-height:1.25;opacity:0;animation:chipIn .5s ease 2.3s forwards}
+.ring-chip b{display:block;font-family:var(--display);font-size:1.7rem;color:var(--green);letter-spacing:-.02em}
+@keyframes chipIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- section scaffolding ---------- */
+section{padding:112px 0}
+.sec-head{max-width:760px;margin-bottom:56px}
+.sec-head p{margin-top:18px}
+.tint{background:var(--lilac)}
+
+/* ---------- today's summary ---------- */
+.summary .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+.summary .phone{width:min(360px,100%);margin:0 auto}
+.pin-host{position:relative}
+.pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--ink);color:#fff;font:700 .85rem/30px var(--body);text-align:center;box-shadow:0 0 0 4px rgba(255,255,255,.85)}
+.parts{list-style:none;counter-reset:part;display:grid;gap:22px}
+.parts li{display:grid;grid-template-columns:30px 1fr;gap:16px;counter-increment:part}
+.parts li::before{content:counter(part);width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 .85rem/30px var(--body);text-align:center;margin-top:2px}
+.parts h3{font-size:1.12rem;margin-bottom:4px}
+.parts p{color:var(--ink-2);font-size:.98rem}
+
+/* ---------- feature tabs ---------- */
+.tabbar{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--lilac-2);margin-bottom:56px;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:0;font:600 1.05rem var(--body);color:var(--muted);padding:14px 20px;cursor:pointer;position:relative;border-radius:12px 12px 0 0}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--blue)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:-2px;height:3px;border-radius:3px;background:var(--blue)}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.panel[hidden]{display:none}
+.panel.show{animation:panelIn .35s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel h3{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;letter-spacing:-.025em;line-height:1.08;margin-bottom:18px}
+.panel p{color:var(--ink-2);max-width:52ch}
+.ticks{list-style:none;margin-top:24px;display:grid;gap:12px}
+.ticks li{display:grid;grid-template-columns:22px 1fr;gap:12px;color:var(--ink-2)}
+.ticks li::before{content:"";width:22px;height:22px;border-radius:50%;margin-top:2px;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.ticks b{color:var(--ink);font-weight:600}
+.shots{display:flex;justify-content:center;align-items:flex-start;gap:20px}
+.shots .phone{width:min(290px,48%)}
+.shots .phone + .phone{margin-top:60px}
+
+/* ---------- workouts (black + lime, like the app) ---------- */
+.gym{background:#0B0C0F;color:#E9ECEF;--lime:#C8FF2E}
+.gym h2{color:#fff}
+.gym h2 em{font-style:normal;color:var(--lime)}
+.gym .lede{color:#A9B0BA}
+.gym .pill{background:rgba(200,255,46,.12);color:var(--lime)}
+.gym .ticks li{color:#C4CAD3}
+.gym .ticks b{color:#fff}
+.gym .ticks li::before{background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0C0F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.gym .phone{background:#23262D;box-shadow:0 40px 80px -34px rgba(200,255,46,.28),0 14px 28px -14px rgba(0,0,0,.7)}
+.gym .phone img{background:#0B0C0F}
+.gym-intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.duo{position:relative;min-height:660px}
+.duo figure{position:absolute;width:50%}
+.duo .d1{left:2%;top:0;z-index:2}
+.duo .d2{right:0;top:96px;transform:rotate(3deg)}
+.duo figcaption{margin-top:14px;text-align:center;font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:#A9B0BA}
+.duo figcaption span{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0;border:2px solid var(--lime)}
+.gym-block{margin-top:120px}
+.gym-block > h3,.gym-text h3{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;letter-spacing:-.025em;line-height:1.08;color:#fff}
+.gym-block > p{color:#A9B0BA;max-width:62ch;margin-top:14px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px;list-style:none}
+.flow li{background:#14161B;border:1px solid #23262D;border-radius:30px;padding:16px 16px 24px;display:flex;flex-direction:column}
+.flow li.alt{border-style:dashed;border-color:#3A3F49}
+.flow .phone{border-radius:28px;padding:6px}
+.flow .phone img{border-radius:23px}
+.flow .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#0B0C0F;font:800 .9rem/1 var(--body);margin:20px 0 10px}
+.flow li.alt .num{background:#4CC9F0}
+.flow h4{font-family:var(--display);font-size:1.15rem;font-weight:700;color:#fff;letter-spacing:-.01em}
+.flow p{font-size:.94rem;color:#A9B0BA;margin-top:6px}
+.gym-split{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.gym-split.rev{grid-template-columns:.95fr 1.05fr}
+.gym-text p{color:#A9B0BA;margin-top:16px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{border:1px solid #2C3038;border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:600;color:#E9ECEF;background:#14161B}
+.chips span.db{border-color:rgba(200,255,46,.5);color:var(--lime)}
+.gym .shots .phone{width:min(290px,48%)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:.9rem;color:#C4CAD3}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:8px;vertical-align:-3px}
+
+/* ---------- steps & walks ---------- */
+.steps .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center}
+.collage{position:relative;min-height:640px}
+.collage .phone{position:absolute;width:46%}
+.collage .c1{left:0;top:0}
+.collage .c2{right:0;top:90px}
+.card-shot{position:absolute;left:14%;bottom:0;width:62%;border-radius:28px;box-shadow:0 30px 60px -24px rgba(240,84,60,.35),0 10px 20px -10px rgba(23,18,43,.2)}
+.yesterday{margin-top:28px;display:inline-flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 14px 30px -18px rgba(76,46,140,.4)}
+.yesterday b{font-family:var(--display);font-size:1.5rem;color:var(--green)}
+
+/* ---------- share cards (dark) ---------- */
+.share{background:var(--navy);color:#EAF0FF}
+.share .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.share h2{color:#fff}
+.share .lede{color:#B9C6E4}
+.share .ticks li{color:#C9D4EE}
+.share .ticks b{color:#fff}
+.share .ticks li::before{background-color:#3D8BFF}
+.cards{position:relative;min-height:620px}
+.cards img{position:absolute;width:52%;border-radius:30px}
+.cards .s1{left:2%;top:20px;transform:rotate(-4deg);box-shadow:0 40px 70px -30px rgba(0,0,0,.6)}
+.cards .s2{right:2%;top:70px;transform:rotate(3deg);box-shadow:0 40px 70px -30px rgba(0,0,0,.7)}
+.handles{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.handles a{text-decoration:none;font-weight:600;font-size:.92rem;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff}
+.handles a:hover{background:rgba(255,255,255,.16)}
+
+/* ---------- vitals ---------- */
+.vitals-row{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.vital .phone{border-radius:34px;padding:7px}
+.vital .phone img{border-radius:28px}
+.vital h3{margin:26px 0 8px}
+.vital p{color:var(--ink-2);font-size:.98rem}
+.rest{margin-top:96px;display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;background:#fff;border-radius:36px;padding:48px;box-shadow:0 30px 60px -40px rgba(76,46,140,.35)}
+.rest img{border-radius:24px}
+.rest h3{font-size:clamp(1.7rem,2.8vw,2.3rem);font-weight:800;letter-spacing:-.025em;margin-bottom:12px}
+.rest p{color:var(--ink-2)}
+
+/* ---------- backup & privacy ---------- */
+.backup .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:center}
+.backup .phone{width:min(330px,100%);margin:0 auto}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px;margin-top:40px}
+.facts h3{font-size:1.1rem;margin-bottom:6px}
+.facts p{color:var(--ink-2);font-size:.97rem}
+.facts .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;vertical-align:1px}
+.gdata{margin-top:40px;background:#fff;border-radius:24px;padding:26px 30px;box-shadow:0 18px 40px -30px rgba(76,46,140,.45)}
+.gdata h3{font-size:1.1rem;margin-bottom:8px}
+.gdata p{color:var(--ink-2);font-size:.95rem}
+.gdata p+p{margin-top:10px}
+.gdata a{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- widgets ---------- */
+.widgets-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.widget{background:#fff;border-radius:26px;padding:24px 22px 26px;box-shadow:0 18px 40px -30px rgba(76,46,140,.45)}
+.widget .mini{height:96px;border-radius:18px;margin-bottom:20px;display:grid;place-items:center}
+.widget h3{font-size:1.05rem;margin-bottom:4px}
+.widget p{font-size:.93rem;color:var(--ink-2)}
+
+/* ---------- faq ---------- */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.faq details{border-bottom:1px solid var(--lilac-2);padding:22px 0}
+.faq summary{cursor:pointer;list-style:none;font-family:var(--display);font-weight:700;font-size:1.2rem;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--body);font-weight:500;font-size:1.6rem;line-height:1;color:var(--violet);transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:12px;color:var(--ink-2);max-width:64ch}
+
+/* ---------- final cta ---------- */
+.final{padding:112px 0}
+.final .box{background:var(--ink);color:#fff;border-radius:44px;padding:80px 56px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;position:relative;overflow:hidden}
+.final h2{color:#fff;max-width:16ch}
+.final p{color:#BDB6D6;margin-top:16px;max-width:48ch}
+.final .btn-play{background:#fff;color:var(--ink)}
+.final .btn-play:hover{background:var(--lilac)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.foot h4{font-family:var(--body);font-size:.95rem;font-weight:700;margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:9px}
+.foot a{text-decoration:none;color:var(--ink-2)}
+.foot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.foot .tag{color:var(--muted);margin-top:12px;max-width:30ch}
+.legal{margin-top:48px;padding-top:24px;border-top:1px solid var(--lilac-2);color:var(--muted);font-size:.86rem;display:grid;gap:8px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1320px){
+  .nav ul{display:none}
+  .nav .wrap > .btn-play{display:none}
+  .menu-btn{display:block}
+  .nav.open ul{display:grid;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:18px 24px 24px;gap:14px;border-bottom:1px solid var(--lilac-2)}
+}
+@media (max-width:1020px){
+  .hero .wrap,.summary .wrap,.panel,.steps .wrap,.share .wrap,.backup .wrap,.faq .wrap,.rest,.gym-intro,.gym-split,.gym-split.rev{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .gym-split .shots{order:-1}
+  .gym-block{margin-top:88px}
+  .hero{padding-top:40px}
+  .ring-stage{width:min(460px,100%)}
+  .summary .wrap{gap:48px}
+  .panel{gap:44px}
+  .panel .shots{order:-1}
+  .widgets-grid{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .final .box{grid-template-columns:1fr;padding:56px 32px}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  section{padding:80px 0}
+  .vitals-row{grid-template-columns:1fr;max-width:340px;margin:0 auto}
+  .collage{min-height:520px}
+  .cards{min-height:440px}
+  .facts{grid-template-columns:1fr}
+  .rest{padding:28px;border-radius:28px}
+  .widgets-grid{grid-template-columns:1fr}
+  .shots .phone + .phone{margin-top:40px}
+  .flow{grid-template-columns:1fr;max-width:340px;margin-left:auto;margin-right:auto}
+  .duo{min-height:520px}
+  .ring-chip{right:-2%;top:8%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ring-fill{animation:none;stroke-dashoffset:.02}
+  .ring-chip{animation:none;opacity:1}
+  .panel.show{animation:none}
+}
+
+.help{padding:56px 0 96px}.help h1{font-size:clamp(2.4rem,5vw,3.8rem);margin-bottom:16px}
+#q{width:100%;max-width:640px;margin-top:24px;padding:15px 22px;font:inherit;border:2px solid var(--lilac-2);border-radius:999px;background:#fff;color:var(--ink)}
+.cols{display:grid;grid-template-columns:230px 1fr;gap:56px;margin-top:40px;align-items:start}
+.cats{position:sticky;top:92px;display:flex;flex-direction:column;gap:4px}
+.cats a{text-decoration:none;padding:7px 14px;border-radius:999px;font-weight:600;font-size:.94rem}.cats a:hover{background:var(--lilac)}
+.topic{margin-bottom:48px}.topic h2{font-size:1.9rem;margin-bottom:6px}
+.topic details{border-bottom:1px solid var(--lilac-2);padding:18px 0}
+.topic summary{cursor:pointer;font-weight:700;font-size:1.08rem}.topic details p{margin-top:10px;color:var(--ink-2);max-width:68ch}
+[hidden]{display:none!important}
+@media(max-width:860px){.cols{grid-template-columns:1fr;gap:24px}.cats{position:static;flex-direction:row;flex-wrap:wrap}.cats a{background:var(--lilac)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html#top" aria-label="Daily Tenure home"><img src="images/logo.png" alt="" width="41" height="32">Daily Tenure</a>
+    <ul id="menu">
+      <li><a href="index.html#features">Features</a></li>
+      <li><a href="index.html#workouts">Workouts</a></li>
+      <li><a href="index.html#steps">Step Counter &amp; Walks</a></li>
+      <li><a href="index.html#vitals">Body Vitals &amp; Health</a></li>
+      <li><a href="index.html#features" data-tab="plan">Planner &amp; Meds</a></li>
+      <li><a href="index.html#backup">Cloud Sync &amp; Backup</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+    <a class="btn btn-play" data-play href="index.html#download">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5z"/></svg>
+      Download on Google Play
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main" class="help"><div class="wrap">
+<h1>Help and FAQ</h1>
+<p class="lede">Answers about every part of Daily Tenure. Still stuck? Email <a href="mailto:dailytenure@gmail.com">dailytenure@gmail.com</a>.</p>
+<input id="q" type="search" placeholder="Search help" aria-label="Search help">
+<div class="cols"><nav class="cats" aria-label="Help topics"><a href="#general">General</a><a href="#today-s-summary">Today's Summary</a><a href="#habits">Habits</a><a href="#steps-and-walks">Steps and walks</a><a href="#health-and-vitals">Health and vitals</a><a href="#planner">Planner</a><a href="#medication">Medication</a><a href="#lists-and-notes">Lists and notes</a><a href="#workouts-and-timers">Workouts and timers</a><a href="#achievements">Achievements</a><a href="#widgets-and-sharing">Widgets and sharing</a><a href="#backup-and-privacy">Backup and privacy</a><a href="#settings-and-permissions">Settings and permissions</a></nav><div>
+<p id="none" role="status" hidden>No answers found. Try another word or email us.</p>
+<section class="topic" id="general"><h2>General</h2><details><summary>What is Daily Tenure?</summary><p>A private Android app that combines habit tracking, step counting and walking sessions, gym workouts and timers, body vitals, water and sleep, a day planner, medication alarms, lists and Google Drive backup.</p></details><details><summary>Is Daily Tenure free to use?</summary><p>Yes. It is free to download and use, including habit tracking, step counting and body vitals.</p></details><details><summary>Which phones does it work on?</summary><p>Daily Tenure is an Android app, available through Google Play.</p></details><details><summary>Where is my data kept?</summary><p>On your phone first. A copy goes to your own Google Drive only if you use backup.</p></details><details><summary>How do I contact support?</summary><p>Email dailytenure@gmail.com.</p></details><details><summary>Is it a medical device?</summary><p>No. It is for wellness, fitness and habit tracking. Always consult a medical professional for health, blood pressure, blood sugar and medication decisions.</p></details></section>
+<section class="topic" id="today-s-summary"><h2>Today's Summary</h2><details><summary>What does Today's Summary show?</summary><p>Your level and tier, step ring, calories, distance, live speed, active time, last walking session, averages, and progress on habits, tasks and lists. It updates as you move.</p></details><details><summary>What is the step ring?</summary><p>It shows today's steps against your daily goal and fills as you walk.</p></details><details><summary>What does the last walking session card include?</summary><p>Pace type (stroll, moderate or brisk), start time, duration, distance and average speed. Tap it for the full session.</p></details><details><summary>What are daily average, best day and goals hit?</summary><p>Your average steps and distance per day, your best day so far, and how many days you reached your goal in the last four weeks.</p></details><details><summary>Can I compare today with yesterday?</summary><p>Yes. The comparison uses the same time of day, so you know whether you are ahead.</p></details></section>
+<section class="topic" id="habits"><h2>Habits</h2><details><summary>Which types of habit can I create?</summary><p>Yes/no habits and measurable habits, each with your own frequency.</p></details><details><summary>How do I check in a habit?</summary><p>One tap marks it for the day.</p></details><details><summary>What is habit strength?</summary><p>A score that rewards steady repetition more than one-off big days.</p></details><details><summary>Can I see my past performance?</summary><p>Yes. Each habit has streak counters, your best streaks, history charts and a full calendar.</p></details><details><summary>Can I pause or retire a habit?</summary><p>Yes. Use the habit archive for seasonal or paused routines. Vacation mode is also available.</p></details></section>
+<section class="topic" id="steps-and-walks"><h2>Steps and walks</h2><details><summary>How are my steps counted?</summary><p>Your phone's step sensor counts them in the background.</p></details><details><summary>How do walking sessions work?</summary><p>Once you pass your minimum number of steps, a walk is recorded in the background on its own.</p></details><details><summary>Can I change when a session starts or ends?</summary><p>Yes. You choose the minimum steps and how long a break is allowed.</p></details><details><summary>Can I add a walk myself?</summary><p>Yes. Enter your own steps, distance and duration at any time.</p></details><details><summary>Which charts are available?</summary><p>Steps by hour, day, week, month and year, plus a lifetime total and a daily log.</p></details><details><summary>What are spoken milestones?</summary><p>A voice announcement every 1,000 steps. It stays quiet during calls.</p></details></section>
+<section class="topic" id="health-and-vitals"><h2>Health and vitals</h2><details><summary>Which vitals can I record?</summary><p>Blood pressure, blood sugar, weight, height, waist and BMI, each with history and trends.</p></details><details><summary>What does the blood pressure screen show?</summary><p>Systolic, diastolic and pulse with colour-coded stages, pulse pressure, MAP (mean arterial pressure) and a trend.</p></details><details><summary>How is blood sugar tracked?</summary><p>Fasting and post-meal readings on gauges, with averages, highest and lowest values and a trend.</p></details><details><summary>Is BMI calculated for me?</summary><p>Yes, automatically, along with your ideal weight range. You also see the change since your last reading.</p></details><details><summary>Can I share reports with my doctor?</summary><p>Every vitals chart exports to PDF.</p></details><details><summary>How do water reminders work?</summary><p>They come only during your active hours, and only if you haven't had a drink recently. Choose gentle notifications or a ringing alarm.</p></details><details><summary>How is sleep scored?</summary><p>From your bedtime, wake time and target hours. A morning check-in also asks how you slept.</p></details></section>
+<section class="topic" id="planner"><h2>Planner</h2><details><summary>What is the difference between Timeline and All Plans?</summary><p>Timeline shows one day hour by hour with a marker for the current time. All Plans lists what is still to do and what is finished.</p></details><details><summary>How do I plan a free gap?</summary><p>Choose Plan this slot, then repeat it once, daily, on weekdays or on days you pick.</p></details><details><summary>Can I mark a task as skipped?</summary><p>Yes. Tasks can be marked Completed or Skipped, and the day strip lets you move between days.</p></details><details><summary>Can each task remind me?</summary><p>Yes, at its start or end time. There is also one switch to turn reminders on or off.</p></details></section>
+<section class="topic" id="medication"><h2>Medication</h2><details><summary>What can I schedule?</summary><p>Doses by day and time, marked before, after or with food.</p></details><details><summary>What is the full-screen alarm?</summary><p>It appears over your lock screen and rings until you tap Taken or Snooze. You can use a normal notification instead.</p></details><details><summary>Will it warn me to refill?</summary><p>Yes. The pill stock counter warns you when it is time to refill.</p></details><details><summary>How far back does intake history go?</summary><p>180 days.</p></details></section>
+<section class="topic" id="lists-and-notes"><h2>Lists and notes</h2><details><summary>How many lists can I make?</summary><p>As many as you like.</p></details><details><summary>What do the All, Today and Upcoming filters do?</summary><p>They narrow your list items by date. Overdue items appear in red.</p></details><details><summary>How do notes work?</summary><p>Type in the Write a note line, pin important notes and tick them off when done.</p></details><details><summary>What is special about grocery lists?</summary><p>They have quantities, a market-trip date and one-tap sharing.</p></details><details><summary>Where do completed items go?</summary><p>They fold away under each list.</p></details></section>
+<section class="topic" id="workouts-and-timers"><h2>Workouts and timers</h2><details><summary>Which timers are included?</summary><p>Pomodoro, AMRAP, For Time, EMOM, Tabata and Mix.</p></details><details><summary>Do I have to log anything with the workout timer?</summary><p>No. Each finished round is logged and the session is saved. Rating how hard it felt is optional.</p></details><details><summary>What happens during a timer-guided workout?</summary><p>Each exercise is shown and spoken aloud, with the round count and what's next.</p></details><details><summary>Can I change the rest screen?</summary><p>You can add or remove 15 seconds or skip it. It shows the next exercise and how to do it.</p></details><details><summary>Can I work out without the timer?</summary><p>Yes. Choose Log myself to record sets, weight and reps. Last time's values are shown, and rest starts when you tick a set.</p></details><details><summary>Which ready-made sets are there?</summary><p>16 sets, including 5 dumbbell workouts. You can edit exercises, work and rest times and rounds.</p></details><details><summary>How do I restore the original sets?</summary><p>Tap Set default. All original sets return; your own workouts and log are not changed. A single set can be reset from its edit screen.</p></details><details><summary>How is my weekly goal set?</summary><p>Long-press a day on the week strip and choose workouts. The goal is the number you planned, or 5 if you plan none.</p></details><details><summary>What do the week strip colours mean?</summary><p>Filled lime means trained, a lime outline means planned, and an orange outline means missed.</p></details></section>
+<section class="topic" id="achievements"><h2>Achievements</h2><details><summary>How do I level up?</summary><p>Steps and habits count towards your next level, through tiers from Beginner to Elite.</p></details><details><summary>Which step badges are there?</summary><p>Badges run from 3K to 70K steps, with names such as Away from Sofa, Healthy Day, Hiker and Explorer.</p></details><details><summary>Which workout badges are there?</summary><p>8 sets: Workouts, Workout Streak, Goal Weeks, Training Time, Weight Lifted, Timer Rounds, All-rounder and Special.</p></details><details><summary>Will I know when I earn a badge?</summary><p>Yes. A pop-up appears as soon as you earn it.</p></details></section>
+<section class="topic" id="widgets-and-sharing"><h2>Widgets and sharing</h2><details><summary>Which home screen widgets are there?</summary><p>Habit calendar, habit strength ring, steps and water, and a stats and streak strip.</p></details><details><summary>Can widgets be transparent?</summary><p>Yes. You can set how see-through they are.</p></details><details><summary>What can I share?</summary><p>A card for one walk, or a summary of your last 30 days, for Instagram, WhatsApp, Facebook or stories.</p></details><details><summary>What is on a share card?</summary><p>Walk stats and pace with your profile badge, photo or initials. Summary cards show sessions per day, best streak and walk type mix.</p></details></section>
+<section class="topic" id="backup-and-privacy"><h2>Backup and privacy</h2><details><summary>How does Google Drive backup work?</summary><p>Sign in with Google and the app saves to a Daily Tenure Backup folder in your own Drive. Backups are never sent to us.</p></details><details><summary>Can the app see my other Drive files?</summary><p>No. It uses the limited drive.file permission, so it can only manage the folder and files it creates.</p></details><details><summary>How do I move to a new phone?</summary><p>Back up on the old phone, then sign in with the same Google account on the new one and restore.</p></details><details><summary>Can an empty app overwrite my backup?</summary><p>No. An empty or suspiciously small backup is never uploaded.</p></details><details><summary>Is my app lock PIN backed up?</summary><p>No. Your PIN and password are left out of backups.</p></details><details><summary>How do I disconnect Google Drive?</summary><p>Disconnect in the app, or remove access in your Google Account permissions.</p></details><details><summary>How do I erase my data?</summary><p>In Settings, erase data on this phone only, or on the phone and Google Drive together.</p></details></section>
+<section class="topic" id="settings-and-permissions"><h2>Settings and permissions</h2><details><summary>How do I lock the app?</summary><p>Turn on App Lock in Settings to use fingerprint, face unlock or a PIN.</p></details><details><summary>What can I change in Settings?</summary><p>Daily goals, units, app lock, permissions, backup and restore, archive and erase data.</p></details><details><summary>Why are alarm permissions needed?</summary><p>So medication, habit and plan reminders ring at the exact minute, even when the phone is idle or saving battery.</p></details><details><summary>Where do I manage permissions?</summary><p>One screen covers step tracking, notifications, alarms and background access.</p></details><details><summary>Is there a dark mode?</summary><p>The Workouts screens have Light and Black looks that follow your phone's dark mode.</p></details></section>
+</div></div></div></main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="index.html#top"><img src="images/logo.png" alt="" width="41" height="32">Daily Tenure</a>
+        <p class="tag">It tracks every move. Habits, health and your whole day in one app.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#workouts">Workouts</a></li>
+          <li><a href="index.html#steps">Step counter &amp; walks</a></li>
+          <li><a href="index.html#vitals">Body vitals</a></li>
+          <li><a href="index.html#backup">Cloud backup</a></li>
+          <li><a href="index.html#widgets">Widgets</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="help.html">Help center</a></li>
+          <li><a href="index.html#privacy">Permissions guide</a></li>
+          <li><a href="mailto:dailytenure@gmail.com">Contact us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal &amp; social</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="https://www.instagram.com/dailytenure" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@DailyTenure" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© 2026 Daily Tenure. All rights reserved.</p>
+      <p>Daily Tenure is designed for wellness, fitness and habit tracking. It is not a medical device. Always consult a medical professional for health, diagnosis, blood pressure, blood sugar and medication decisions.</p>
+    </div>
+  </div>
+</footer>
+<script>
+const PLAY_URL="";
+if(PLAY_URL)document.querySelectorAll("[data-play]").forEach(a=>a.href=PLAY_URL);
+document.querySelectorAll("img").forEach(i=>{
+  const retry=()=>{const src=i.getAttribute("src");if(src.startsWith("images/"))i.src=src.slice(7);};
+  i.addEventListener("error",retry,{once:true});
+  if(i.complete&&i.naturalWidth===0)retry();
+});
+const nav=document.getElementById("nav"),mb=nav.querySelector(".menu-btn");
+mb.addEventListener("click",()=>mb.setAttribute("aria-expanded",nav.classList.toggle("open")));
+const q=document.getElementById("q");
+q.addEventListener("input",()=>{
+  const t=q.value.trim().toLowerCase();let total=0;
+  document.querySelectorAll(".topic").forEach(s=>{let n=0;
+    s.querySelectorAll("details").forEach(d=>{const hit=d.textContent.toLowerCase().includes(t);d.hidden=!hit;d.open=!!t&&hit;n+=hit});
+    s.hidden=!n;document.querySelector('.cats a[href="#'+s.id+'"]').hidden=!n;total+=n});
+  document.getElementById("none").hidden=total>0;
+});
+</script>
+</body>
+</html>
