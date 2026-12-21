@@ -285,6 +285,13 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
   .duo{min-height:520px}
   .ring-chip{right:-2%;top:8%}
 }
+/* ---------- in-app browser notice (Instagram, Facebook, etc.) ---------- */
+.iab{position:relative;z-index:60;background:var(--ink);color:#fff;font-size:.92rem;line-height:1.4}
+.iab[hidden]{display:none}
+.iab .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.iab p{flex:1}
+.iab b{color:#C8FF2E}
+.iab button{flex:0 0 auto;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:32px;height:32px;font-size:1.1rem;cursor:pointer}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .ring-fill{animation:none;stroke-dashoffset:.02}
@@ -295,6 +302,14 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- Shown only inside Instagram / Facebook / other in-app browsers -->
+<div class="iab" id="iab" role="note" hidden>
+  <div class="wrap">
+    <p id="iab-text">You're viewing this inside Instagram. If <b>Google Play</b> doesn't open, tap <b>⋯</b> at the top right, then <b>Open in external browser</b>.</p>
+    <button type="button" id="iab-close" aria-label="Dismiss">×</button>
+  </div>
+</div>
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
@@ -824,13 +839,63 @@ document.querySelectorAll("img").forEach(img => {
   if (img.complete && img.naturalWidth === 0 && img.loading !== "lazy") retry();
 });
 
-/* Put your Play Store link here once the app is live. Every download button uses it. */
-const PLAY_URL = "";
+/* ===== Google Play link =====
+   Put your app's package name here: the part after "id=" in your Play Store link.
+   Example: for https://play.google.com/store/apps/details?id=com.dailytenure.app
+   write "com.dailytenure.app". Every download button uses it. */
+const PACKAGE_ID = "com.dailytenure.app";
 
-if (PLAY_URL) {
+const PLAY_URL = PACKAGE_ID
+  ? "https://play.google.com/store/apps/details?id=" + encodeURIComponent(PACKAGE_ID)
+  : "";
+
+const ua = navigator.userAgent || "";
+const isAndroid = /Android/i.test(ua);
+const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const inAppName =
+  /Instagram/i.test(ua) ? "Instagram" :
+  /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? "Facebook" :
+  /Threads/i.test(ua) ? "Threads" :
+  /musical_ly|Bytedance|TikTok/i.test(ua) ? "TikTok" :
+  /Snapchat/i.test(ua) ? "Snapchat" :
+  /\bLine\//i.test(ua) ? "LINE" : "";
+
+/* On Android, an intent link opens the Play Store app directly, which works even inside
+   Instagram's built-in browser. If the Play Store app isn't there, it falls back to the web page. */
+const INSTALL_URL = !PLAY_URL ? "" : isAndroid
+  ? "intent://details?id=" + encodeURIComponent(PACKAGE_ID) +
+    "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
+    encodeURIComponent(PLAY_URL) + ";end"
+  : PLAY_URL;
+
+if (INSTALL_URL) {
   document.querySelectorAll("[data-play]").forEach(a => {
-    a.href = PLAY_URL; a.target = "_blank"; a.rel = "noopener";
+    a.href = INSTALL_URL;
+    if (!isAndroid) { a.target = "_blank"; a.rel = "noopener"; }
   });
+}
+
+/* Notice bar for in-app browsers and iPhones */
+const iab = document.getElementById("iab");
+const iabText = document.getElementById("iab-text");
+if (isIOS) {
+  iabText.innerHTML = "Daily Tenure is an <b>Android</b> app. Open this page on an Android phone to install it from Google Play.";
+  iab.hidden = false;
+} else if (inAppName) {
+  iabText.innerHTML = "You're viewing this inside " + inAppName + ". If <b>Google Play</b> doesn't open, tap <b>⋯</b> at the top right, then <b>Open in external browser</b>.";
+  iab.hidden = false;
+}
+document.getElementById("iab-close").addEventListener("click", () => { iab.hidden = true; });
+
+/* Direct install link for your Instagram bio: https://dailytenure.github.io/?install
+   On Android it goes straight to the Play Store. Everyone else sees the page with the download section. */
+const wantsInstall = /[?&]install\b/.test(location.search) || location.hash === "#install";
+if (wantsInstall) {
+  if (isAndroid && INSTALL_URL) {
+    location.href = INSTALL_URL;
+  }
+  const dl = document.getElementById("download");
+  if (dl) setTimeout(() => dl.scrollIntoView(), 300);
 }
 
 /* Mobile menu */
