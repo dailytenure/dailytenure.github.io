@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Tenure: Get it on Google Play</title>
+<meta name="description" content="Steps, habits, plans, to-dos, notes, yoga, workouts, sleep, water and BMI in one private Android app. Free on Google Play.">
+<meta property="og:title" content="Daily Tenure: Your whole day. One app.">
+<meta property="og:description" content="Steps, habits, workouts, sleep, water and more in one private Android app.">
+<meta property="og:image" content="https://dailytenure.github.io/images/today-summary.webp">
+<meta property="og:url" content="https://dailytenure.github.io/">
+<meta name="theme-color" content="#08090B">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090B; --card:#121418; --line:rgba(255,255,255,.08);
+  --ink:#fff; --soft:#C4CAD3; --muted:#7E8590;
+  --lime:#C8FF2E; --green:#12B886;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Figtree",system-ui,sans-serif;
+  --accent:#C8FF2E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:10px}
+
+/* ---------- ambient background ---------- */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg .orb{position:absolute;border-radius:50%;filter:blur(110px)}
+.bg .o1{width:620px;height:620px;right:-120px;top:-120px;background:var(--accent);opacity:.16;transition:background .8s ease}
+.bg .o2{width:520px;height:520px;left:-200px;bottom:-220px;background:var(--green);opacity:.16}
+.bg .grid{position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;opacity:.35;
+  mask-image:radial-gradient(ellipse 70% 60% at 60% 40%,#000 10%,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 60% 40%,#000 10%,transparent 70%)}
+
+/* ---------- notice ---------- */
+.iab{background:var(--lime);color:#08090B;font-size:.9rem;font-weight:500;line-height:1.35}
+.iab[hidden]{display:none}
+.iab .in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 20px}
+.iab p{flex:1}
+.iab button{flex:0 0 auto;border:0;background:rgba(0,0,0,.12);border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:1.1rem}
+
+/* ---------- top ---------- */
+.top{max-width:1200px;width:100%;margin:0 auto;padding:22px 28px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.brand img{height:30px;width:auto}
+.mini-play{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.88rem;
+  padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:background .2s}
+.mini-play:hover{background:rgba(255,255,255,.1)}
+.mini-play svg{width:16px;height:16px}
+
+/* ---------- hero ---------- */
+main{flex:1;max-width:1200px;width:100%;margin:0 auto;padding:8px 28px 48px;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(200,255,46,.18);animation:blink 2s infinite}
+@keyframes blink{50%{box-shadow:0 0 0 8px rgba(200,255,46,0)}}
+h1{margin-top:18px;font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-height:.95;font-size:clamp(2.8rem,6.4vw,5.4rem)}
+h1 .l2{display:block;background:linear-gradient(95deg,var(--lime) 0%,var(--green) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:20px;font-size:1.15rem;line-height:1.55;color:var(--soft);max-width:36ch}
+
+/* ---------- feature tabs ---------- */
+.tabs{margin-top:32px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:560px}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;font-size:.8rem;font-weight:600;color:var(--soft);
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,color .2s ease;
+  opacity:0;transform:translateY(10px);animation:in .5s ease forwards}
+.tab:hover{transform:translateY(-3px);color:#fff;border-color:rgba(255,255,255,.18)}
+.tab .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);transition:background .2s,color .2s}
+.tab .ic svg{width:21px;height:21px}
+.tab[aria-selected="true"]{color:#fff;border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card));
+  box-shadow:0 12px 30px -16px var(--c)}
+.tab[aria-selected="true"] .ic{background:var(--c);color:#08090B}
+.tab .bar{position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:var(--c);transform:scaleX(0);transform-origin:left}
+.tab.auto .bar{animation:fillbar var(--dur) linear forwards}
+@keyframes fillbar{to{transform:scaleX(1)}}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* ---------- CTA ---------- */
+.cta{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
+.play{display:inline-flex;align-items:center;gap:14px;text-decoration:none;background:#fff;color:#08090B;
+  border-radius:18px;padding:13px 26px 13px 18px;position:relative;isolation:isolate;
+  box-shadow:0 24px 50px -18px rgba(200,255,46,.55);transition:transform .15s ease}
+.play::before{content:"";position:absolute;inset:-3px;border-radius:21px;z-index:-1;
+  background:conic-gradient(from var(--a),var(--lime),var(--green),transparent 40%,var(--lime));animation:spin 3.5s linear infinite}
+.play::after{content:"";position:absolute;inset:0;border-radius:18px;background:#fff;z-index:-1}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.play:hover{transform:translateY(-2px)}
+.play:active{transform:scale(.98)}
+.play svg{width:32px;height:32px;flex:0 0 auto}
+.play small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+.play b{display:block;font-family:var(--display);font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.trust{display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:var(--muted)}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{width:16px;height:16px;color:var(--green)}
+
+/* ---------- phone ---------- */
+.stage{position:relative;width:min(470px,100%);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.stage .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.track{stroke:rgba(255,255,255,.06)}
+.fill{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke .6s ease;
+  animation:draw 2s cubic-bezier(.65,0,.25,1) .2s forwards;filter:drop-shadow(0 0 6px var(--accent));opacity:.85}
+@keyframes draw{to{stroke-dashoffset:.02}}
+.phone{position:relative;width:53%;aspect-ratio:9/19.2;background:#000;border-radius:42px;padding:8px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.14),0 0 0 9px #16181D,0 0 0 10px rgba(255,255,255,.08),0 50px 90px -30px rgba(0,0,0,.9);
+  animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#121418}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);transition:opacity .5s ease,transform .6s ease}
+.screen img.fit{object-fit:contain;object-position:center;padding:10px}
+.screen img.on{opacity:1;transform:none}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:30%;height:18px;border-radius:999px;background:#000;z-index:2}
+.label{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-size:.86rem;font-weight:700;
+  background:rgba(18,20,24,.85);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.label i{width:8px;height:8px;border-radius:50%;background:var(--accent);transition:background .4s}
+
+/* ---------- footer ---------- */
+footer{max-width:1200px;width:100%;margin:0 auto;padding:20px 28px 30px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;
+  font-size:.84rem;color:var(--muted);border-top:1px solid var(--line)}
+footer nav{display:flex;gap:20px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+
+/* ---------- sticky install bar (phones) ---------- */
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;align-items:center;gap:12px;
+  padding:10px 10px 10px 14px;border-radius:20px;background:rgba(18,20,24,.92);border:1px solid var(--line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px -10px rgba(0,0,0,.7);
+  transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sticky.show{transform:none}
+.sticky img{width:40px;height:40px;border-radius:11px;object-fit:contain;background:#1C1F25;padding:5px}
+.sticky div{flex:1;line-height:1.2}
+.sticky b{display:block;font-size:.95rem}
+.sticky small{font-size:.78rem;color:var(--muted)}
+.sticky a{text-decoration:none;background:var(--lime);color:#08090B;font-weight:800;font-size:.92rem;padding:11px 18px;border-radius:14px}
+
+@media (max-width:900px){
+  main{grid-template-columns:1fr;gap:10px;text-align:center;padding-top:0}
+  .stage{order:-1;width:min(330px,84%);margin:36px auto 34px}
+  .sub{margin-left:auto;margin-right:auto}
+  .eyebrow{justify-content:center}
+  .tabs{margin-left:auto;margin-right:auto}
+  .cta{justify-content:center}
+  .trust{align-items:center}
+  .mini-play{display:none}
+  footer{justify-content:center;text-align:center;padding-bottom:96px}
+  .sticky{display:flex}
+}
+@media (max-width:420px){
+  .tabs{gap:7px}
+  .tab{font-size:.72rem;padding:11px 2px 10px;border-radius:15px}
+  .tab .ic{width:34px;height:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .tab{opacity:1;transform:none}
+  .fill{stroke-dashoffset:.02}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div></div>
+
+<div class="iab" id="iab" role="note" hidden>
+  <div class="in"><p id="iab-text"></p><button type="button" id="iab-close" aria-label="Dismiss">×</button></div>
+</div>
+
+<header class="top">
+  <a class="brand" href="index.html"><img src="images/logo.png" alt="" width="41" height="32">Daily Tenure</a>
+  <a class="mini-play" data-play href="#download">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5z"/></svg>
+    Install free
+  </a>
+</header>
+
+<main id="download">
+  <div>
+    <span class="eyebrow">Free on Android</span>
+    <h1>Your whole day.<span class="l2">One app.</span></h1>
+    <p class="sub">Ten everyday tools in one private app. Tap one to take a look.</p>
+
+    <div class="tabs" role="tablist" aria-label="Features">
+      <button class="tab" role="tab" style="--c:#C8FF2E;animation-delay:.05s" data-img="steps-history.webp">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.4C4 11.5 3 10.5 3 8c0-2.7 1.5-6 4.5-6C9.4 2 10 3.8 10 5.5c0 3.1-2 5.7-2 8.7V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.4c0-2.1 1-3.1 1-5.6 0-2.7-1.5-6-4.5-6C14.6 6 14 7.8 14 9.5c0 3.1 2 5.7 2 8.7V20a2 2 0 1 0 4 0Z"/></svg></span>Steps<i class="bar"></i></button>
+      <button class="tab" role="tab" style="--c:#12B886;animation-delay:.1s" data-img="habit-detail.webp">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg></span>Habits<i class="bar"></i></button>
+      <button class="tab" role="tab" style="--c:#FFB547;animation-delay:.15s" data-img="plan-timeline.webp">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18M8 14h3M8 17.5h6"/></svg></span>Plan<i class="bar"></i></button>
+      <button class="tab" role="tab" style="--c:#FF8A3D;animation-delay:.2s" data-img="lists-all.webp">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 1.5 1.5L8 4.5M3.5 12.5 5 14l3-3M3.5 19 5 20.5l3-3M12 6h9M12 12.5h9M12 19h9"/></svg></span>To-do<i class="bar"></i></button>
+      <button class="tab" role="tab" style="--c:#FFD43B;animation-delay:.25s" data-img="lists-notes.webp">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9Z"/><path d="M15 21v-4a2 2 0 0 1 2-2h4M7.5 8h9M7.5 12h5"/></svg></span>Notes<i class="bar"></i></button>
+      <button class="tab" role="tab" style="--c:#FF7AB6;animation-delay:.3s" data-img="today-summary.webp">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 8v5M5 10.5c2.5 1.5 4.5 2 7 2s4.5-.5 7-2M12 13l-4.5 4.5M12 13l4.5 4.5M4 20h16"/></svg></span>Yoga<i class="bar"></i></button>
+      <button class="tab" role="tab" style="--c:#C8FF2E;animation-delay:.35s" data-img="workout-home.webp">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span>Workout<i class="bar"></i></button>
+      <button class="tab" role="tab" style="--c:#B99CFF;animation-delay:.4s" data-img="sleep-water.webp" data-fit>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/><path d="M16 3.5h3l-3 3.5h3"/></svg></span>Sleep<i class="bar"></i></button>
+      <button class="tab" role="tab" style="--c:#3DDC97;animation-delay:.45s" data-img="sleep-water.webp" data-fit>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></span>Water<i class="bar"></i></button>
+      <button class="tab" role="tab" style="--c:#FF5A5F;animation-delay:.5s" data-img="body-bmi.webp" data-fit>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 10a6 6 0 0 1 9 0"/><path d="m12 11 1.5-2.5"/></svg></span>BMI<i class="bar"></i></button>
+    </div>
+
+    <div class="cta">
+      <a class="play" data-play href="#download" aria-label="Get it on Google Play">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#00D7FE" d="M7.6 4.3c-.5.5-.8 1.3-.8 2.3v34.8c0 1 .3 1.8.8 2.3l.1.1L27.2 24.3v-.5L7.7 4.2z"/>
+          <path fill="#FFCE00" d="M33.7 30.8l-6.5-6.5v-.5l6.5-6.5.1.1 7.7 4.4c2.2 1.3 2.2 3.3 0 4.5l-7.7 4.4z"/>
+          <path fill="#FF3A44" d="M33.8 30.7L27.2 24 7.6 43.7c.7.8 1.9.8 3.3.1l22.9-13.1"/>
+          <path fill="#00F076" d="M33.8 17.3L10.9 4.3c-1.4-.8-2.6-.7-3.3.1L27.2 24z"/>
+        </svg>
+        <span><small>Get it on</small><b>Google Play</b></span>
+      </a>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg>Private: data stays on your phone</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Set up in under a minute</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 200 200">
+      <circle class="track" cx="100" cy="100" r="92" fill="none" stroke-width="5"/>
+      <circle class="fill" cx="100" cy="100" r="92" fill="none" stroke-width="5" pathLength="1"/>
+    </svg>
+    <div class="phone"><div class="screen" id="screen"><span class="island"></span>
+      <img class="on" src="images/today-summary.webp" alt="" width="755" height="1280">
+    </div></div>
+    <span class="label"><i></i><span id="label-text">Today at a glance</span></span>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 Daily Tenure</span>
+  <nav>
+    <a href="index.html">All features</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://www.instagram.com/dailytenure" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+</footer>
+
+<div class="sticky" id="sticky">
+  <img src="images/logo.png" alt="">
+  <div><b>Daily Tenure</b><small>Free · Android</small></div>
+  <a data-play href="#download">Install</a>
+</div>
+
+<script>
+/* If an image isn't in images/, try the same file at the top level */
+function withRetry(img){
+  const retry = () => {
+    if (img.dataset.retried) return;
+    const src = img.getAttribute("src") || "";
+    if (!src.startsWith("images/")) return;
+    img.dataset.retried = "1";
+    img.src = src.slice(7);
+  };
+  img.addEventListener("error", retry);
+  if (img.complete && img.naturalWidth === 0) retry();
+}
+document.querySelectorAll("img").forEach(withRetry);
+
+/* ===== Google Play link: your app's package name ===== */
+const PACKAGE_ID = "com.dailytenure.app";
+const PLAY_URL = PACKAGE_ID ? "https://play.google.com/store/apps/details?id=" + encodeURIComponent(PACKAGE_ID) : "";
+
+const ua = navigator.userAgent || "";
+const isAndroid = /Android/i.test(ua);
+const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const inAppName =
+  /Instagram/i.test(ua) ? "Instagram" :
+  /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? "Facebook" :
+  /Threads/i.test(ua) ? "Threads" :
+  /musical_ly|Bytedance|TikTok/i.test(ua) ? "TikTok" :
+  /Snapchat/i.test(ua) ? "Snapchat" :
+  /\bLine\//i.test(ua) ? "LINE" : "";
+
+/* On Android, an intent link opens the Play Store app directly (works inside Instagram too) */
+const INSTALL_URL = !PLAY_URL ? "" : isAndroid
+  ? "intent://details?id=" + encodeURIComponent(PACKAGE_ID) +
+    "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(PLAY_URL) + ";end"
+  : PLAY_URL;
+
+if (INSTALL_URL) {
+  document.querySelectorAll("[data-play]").forEach(a => {
+    a.href = INSTALL_URL;
+    if (!isAndroid) { a.target = "_blank"; a.rel = "noopener"; }
+  });
+}
+
+/* Notice for iPhones and in-app browsers */
+const iab = document.getElementById("iab"), iabText = document.getElementById("iab-text");
+if (isIOS) {
+  iabText.innerHTML = "Daily Tenure is an <b>Android</b> app. Open this page on an Android phone to install it.";
+  iab.hidden = false;
+} else if (inAppName) {
+  iabText.innerHTML = "Viewing inside " + inAppName + "? If Google Play doesn't open, tap <b>⋯</b> then <b>Open in external browser</b>.";
+  iab.hidden = false;
+}
+document.getElementById("iab-close").addEventListener("click", () => { iab.hidden = true; });
+
+/* ?install sends Android users straight to the Play Store */
+if ((/[?&]install\b/.test(location.search) || location.hash === "#install") && isAndroid && INSTALL_URL) {
+  location.href = INSTALL_URL;
+}
+
+/* ===== Feature tabs: switch the phone screen, auto-play until tapped ===== */
+const tabs = [...document.querySelectorAll(".tab")];
+const screen = document.getElementById("screen");
+const labelText = document.getElementById("label-text");
+const root = document.documentElement;
+const cache = {};
+let current = -1, timer = null, auto = true;
+const DUR = 2800;
+root.style.setProperty("--dur", DUR + "ms");
+
+function getImg(file, fit){
+  const key = file + (fit ? "|fit" : "");
+  if (cache[key]) return cache[key];
+  const img = new Image();
+  img.alt = ""; img.decoding = "async"; img.src = "images/" + file;
+  if (fit) img.className = "fit";
+  withRetry(img);
+  screen.appendChild(img);
+  return cache[key] = img;
+}
+
+function show(i){
+  if (i === current) return;
+  current = i;
+  const t = tabs[i];
+  tabs.forEach(x => { x.setAttribute("aria-selected", x === t); x.classList.remove("auto"); });
+  const img = getImg(t.dataset.img, t.hasAttribute("data-fit"));
+  screen.querySelectorAll("img").forEach(x => x.classList.toggle("on", x === img));
+  const c = getComputedStyle(t).getPropertyValue("--c").trim();
+  root.style.setProperty("--accent", c);
+  labelText.textContent = t.textContent.trim();
+  if (auto) { void t.offsetWidth; t.classList.add("auto"); }
+}
+
+function next(){ show((current + 1) % tabs.length); }
+
+tabs.forEach((t, i) => t.addEventListener("click", () => {
+  auto = false; clearInterval(timer); show(i);
+}));
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+setTimeout(() => { show(0); if (!reduce) timer = setInterval(next, DUR); }, 1800);
+
+/* ===== Sticky install bar on phones once the big button scrolls away ===== */
+const sticky = document.getElementById("sticky");
+const mainBtn = document.querySelector(".play");
+new IntersectionObserver(([e]) => sticky.classList.toggle("show", !e.isIntersecting), { threshold: 0 }).observe(mainBtn);
+</script>
+</body>
+</html>
