@@ -202,7 +202,7 @@ footer a:hover{color:#fff}
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 1.5 1.5L8 4.5M3.5 12.5 5 14l3-3M3.5 19 5 20.5l3-3M12 6h9M12 12.5h9M12 19h9"/></svg></span>To-do<i class="bar"></i></button>
       <button class="tab" role="tab" style="--c:#FFD43B;animation-delay:.25s" data-img="lists-notes.webp">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9Z"/><path d="M15 21v-4a2 2 0 0 1 2-2h4M7.5 8h9M7.5 12h5"/></svg></span>Notes<i class="bar"></i></button>
-      <button class="tab" role="tab" style="--c:#FF7AB6;animation-delay:.3s" data-img="today-summary.webp">
+      <button class="tab" role="tab" style="--c:#22D3EE;animation-delay:.3s" data-img="yoga-chandra.webp">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 8v5M5 10.5c2.5 1.5 4.5 2 7 2s4.5-.5 7-2M12 13l-4.5 4.5M12 13l4.5 4.5M4 20h16"/></svg></span>Yoga<i class="bar"></i></button>
       <button class="tab" role="tab" style="--c:#C8FF2E;animation-delay:.35s" data-img="workout-home.webp">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span>Workout<i class="bar"></i></button>
@@ -358,7 +358,7 @@ tabs.forEach((t, i) => t.addEventListener("click", () => {
 }));
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-setTimeout(() => { show(0); if (!reduce) timer = setInterval(next, DUR); }, 1800);
+setTimeout(() => { if (!auto) return; show(0); if (!reduce) timer = setInterval(next, DUR); }, 1800);
 
 /* ===== Sticky install bar on phones once the big button scrolls away ===== */
 const sticky = document.getElementById("sticky");
