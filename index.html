@@ -626,7 +626,9 @@ body{transition:background .5s,color .5s}
 .parts-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.parts-pick label{position:relative;cursor:pointer}.parts-pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .parts-pick span{display:block;padding:9px 15px;border-radius:999px;background:var(--card);border:1.5px solid var(--lilac-2);font-weight:600;font-size:.94rem}.parts-pick input:checked+span{background:#2BE0A6;border-color:#2BE0A6;color:#0B1F18}
 .idea-go{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:26px}.idea-go button{border:0;cursor:pointer;border-radius:999px;padding:14px 28px;font:700 1rem var(--body);background:var(--ink);color:var(--paper)}.idea-go button:disabled{opacity:.55;cursor:default}
-.idea-go a{color:var(--ink-2);font-weight:600}.idea-msg{font-weight:600}.idea-msg:not(:empty){margin-top:16px}.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.idea-go a{color:var(--ink-2);font-weight:600}.idea-msg{font-weight:600}.idea-msg:is(.ok,.bad){display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px}.idea-msg.ok{background:#2BE0A6;color:#0B1F18;animation:thanks .45s cubic-bezier(.2,1.4,.4,1)}.idea-msg.ok::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:#0B1F18 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232BE0A6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/18px no-repeat}.idea-msg.bad{background:var(--card);border:1.5px solid #D9485F}
+@keyframes thanks{from{opacity:0;transform:scale(.94)}}@media (prefers-reduced-motion:reduce){.idea-msg.ok{animation:none}}
+.idea-msg:not(:empty){margin-top:16px}.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:1020px){.idea{grid-template-columns:minmax(0,1fr);padding:36px;gap:28px}}@media (max-width:680px){.idea{padding:28px 20px;border-radius:26px;margin-inline:-4px}}
 /* the second phone of each pair drifts as you scroll */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){@media (min-width:681px){
@@ -1839,8 +1841,8 @@ $q("#lang").onchange=e=>setLang(e.target.value,true);
 
 $$(".langs button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.l==="en");b.onclick=()=>setLang(b.dataset.l,true)});
 /* ---- suggestion box ---- */
-const IDEA=$q("#idea"),IMSG=IDEA.querySelector(".idea-msg"),IDEA_EN=['What feature should we add next?', 'Which part of the app? (optional)', 'No name or email needed. Answers go to our Google Form, so please leave out personal or health details.', 'Send idea', 'Thank you! Your idea has been sent.', "That didn't send. Check your internet connection and try again.", 'Open the form instead'],IPARTS=[...IDEA.querySelectorAll(".parts-pick span")],IP_EN=IPARTS.map(e=>e.textContent);let IT=IDEA_EN,istate=0;
-const imsg=n=>{istate=n;IMSG.textContent=n?IT[n]:""};
+const IDEA=$q("#idea"),IMSG=IDEA.querySelector(".idea-msg"),IDEA_EN=['What feature should we add next?', 'Which part of the app? (optional)', 'No name or email needed. Answers go to our Google Form, so please leave out personal or health details.', 'Send idea', 'Thanks! We received your suggestion.', "That didn't send. Check your internet connection and try again.", 'Open the form instead'],IPARTS=[...IDEA.querySelectorAll(".parts-pick span")],IP_EN=IPARTS.map(e=>e.textContent);let IT=IDEA_EN,istate=0;
+const imsg=n=>{istate=n;IMSG.textContent=n?IT[n]:"";IMSG.className="idea-msg"+(n===4?" ok":n?" bad":"")};
 function ideaLang(d){IT=d?d.s:IDEA_EN;$q("#idea-q").textContent=IT[0];IDEA.querySelectorAll("[data-i]").forEach(e=>e.textContent=IT[e.dataset.i]);IPARTS.forEach((e,i)=>e.textContent=(d?d.sp:IP_EN)[i]);imsg(istate)}
 IDEA.oninput=()=>{if(istate)imsg(0)};
 IDEA.onsubmit=async e=>{e.preventDefault();const t=IDEA.querySelector("textarea"),b=IDEA.querySelector("button");t.value=t.value.trim();if(!IDEA.reportValidity())return;
