@@ -9,7 +9,8 @@
 <meta property="og:description" content="Habits, steps, walks, workouts, guided yoga, sleep, water, planner, lists and notes in one private Android app.">
 <meta property="og:image" content="https://dailytenure.github.io/images/today-summary.webp">
 <meta property="og:url" content="https://dailytenure.github.io/">
-<meta name="theme-color" content="#FAF8FD">
+<meta name="theme-color" content="#0F1740">
+<script>try{var t=localStorage.getItem("dt-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -393,7 +394,7 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
 .vitals .rest + .rest{margin-top:36px}
 .vitals .rest.first{margin-top:0}
 .vitals .rest.rev{grid-template-columns:.9fr 1.1fr}
-.vitals .rest .bmi-img{max-width:380px;margin:0 auto;width:100%}
+.vitals .rest .bmi-img{max-width:330px;margin:0 auto;width:100%}
 
 /* ---------- yoga ---------- */
 .yoga{--yc:#22D3EE;background:radial-gradient(900px 520px at 85% 10%,color-mix(in srgb,var(--yc) 16%,transparent),transparent 70%),#0A0B0E;color:#E9ECEF;transition:background .6s ease}
@@ -533,6 +534,93 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
   .ring-chip{animation:none;opacity:1}
   .panel.show{animation:none}
 }
+
+/* ================= SKY, DIAL, THEME, LANGUAGES ================= */
+:root{--card:#fff}
+[data-theme=dark]{--ink:#F3EFFC;--ink-2:#C9C2DE;--muted:#A199BC;--paper:#110D22;--lilac:#19132F;--lilac-2:#332A55;--blue:#B79CFF;--violet:#B79CFF;--green:#1FC795;--navy:#0B0818;--card:#211A3D;color-scheme:dark}
+html,body{overflow-x:clip}h1,h2,h3,h4,.y-cl,.foot a{overflow-wrap:break-word}:is(.wrap,.panel,.gym-split,.gym-intro,.rest,.foot)>*{min-width:0}
+body{transition:background .5s,color .5s}
+[data-theme=dark] :is(.rest,.gdata,.widget,.yesterday,.steps .pill){background:var(--card)}
+[data-theme=dark] :is(.phone){background:#2C2447;box-shadow:0 40px 70px -28px rgba(0,0,0,.7)}
+[data-theme=dark] .btn-play{background:#fff;color:#17122B}[data-theme=dark] .btn-play:hover{background:#E2D6F0}
+[data-theme=dark] .pin,[data-theme=dark] .parts li::before{background:#6B4BB8;color:#fff}.pin{background:#17122B}
+[data-theme=dark] .ui{color-scheme:light}.ui-tabs .on,.item .q,.wk-seg button.on{color:#6B4BB8}.ui-tabs .on{box-shadow:inset 0 -2px 0 #6B4BB8}
+[data-theme=dark] .facts .dot[style*="--ink"]{background:#fff!important}[data-theme=dark] .iab{background:#2C2447}
+.script :is(h1,h2,h3,h4),.script .tab{letter-spacing:0;line-height:1.3}
+.lang{appearance:none;height:40px;max-width:150px;padding:0 14px;border-radius:20px;border:1.5px solid currentColor;background:transparent;font-weight:600;font-size:.92rem;cursor:pointer;text-overflow:ellipsis}
+.pick{position:relative;display:block}.pick::after{content:"";position:absolute;inset-inline-end:15px;top:15px;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}.lang{padding-inline-end:32px!important}
+.lang option{color:#17122B;background:#fff}
+/* theme slider: a small sky; the knob is a sun that becomes a moon */
+.theme{position:relative;width:76px;height:40px;border-radius:20px;flex:none;overflow:hidden;background:linear-gradient(#2E7BD8,#9CCFF2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);touch-action:none}
+.theme::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 16px 12px,#fff 1px,transparent 1.6px),radial-gradient(circle at 28px 26px,#fff 1.2px,transparent 1.8px),radial-gradient(circle at 38px 10px,#fff .8px,transparent 1.4px),linear-gradient(#070B24,#2B2466);opacity:var(--p,0);transition:opacity .35s}
+.theme i{position:absolute;top:5px;left:5px;width:30px;height:30px;border-radius:50%;background:#FFD45E;transform:translateX(calc(var(--p,0)*36px));transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .35s,box-shadow .35s;box-shadow:0 0 14px 3px rgba(255,212,94,.8)}
+.theme i::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 10px 11px,#B9BEDB 4px,transparent 4.6px),radial-gradient(circle at 20px 19px,#B9BEDB 3px,transparent 3.6px),#E9ECFA;opacity:var(--p,0);transition:opacity .35s}
+[data-theme=dark] .theme{--p:1}[data-theme=dark] .theme i{box-shadow:0 0 12px 1px rgba(200,210,255,.5)}
+.theme.drag i,.theme.drag::before,.theme.drag i::after{transition:none}
+
+.sky{position:relative;color:#fff;background:linear-gradient(var(--s1),var(--s2) 52%,var(--s3) 88%);--s1:#070B24;--s2:#0F1740;--s3:#1D2A63}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.clip{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:150px;display:block}
+.hills .far{fill:#0F1740;opacity:.22}.hills .mid{fill:#0F1740;opacity:.35}.hills .near{fill:var(--paper);transition:fill .5s}
+/* dial */
+.dial{position:relative;width:min(100%,600px);aspect-ratio:1;margin-inline:auto;direction:ltr;user-select:none}
+.dial>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dial .track{fill:none;stroke:rgba(255,255,255,.24);stroke-width:14}
+.dial .done{fill:none;stroke:#2BE0A6;stroke-width:14;stroke-linecap:round}
+.dial .tick{stroke:#fff;stroke-width:2;opacity:.5}.dial .tick.q{opacity:1;stroke-width:3}
+.node{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;display:grid;place-items:center;background:rgba(9,12,46,.42);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);color:#fff;transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .25s,color .25s}
+.node svg{width:25px;height:25px}.node:hover{background:rgba(9,12,46,.75)}
+.node.on{background:#fff;color:#17122B;transform:scale(1.22)}
+.orb{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;cursor:grab;touch-action:none;background:#FFD45E;box-shadow:0 0 0 7px rgba(255,212,94,.28),0 0 50px 14px rgba(255,212,94,.6);z-index:2}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 17px 19px,#B9BEDB 6px,transparent 6.8px),radial-gradient(circle at 34px 33px,#B9BEDB 5px,transparent 5.8px),radial-gradient(circle at 33px 14px,#C9CDE6 3px,transparent 3.8px),#EEF0FB;opacity:var(--moon,0)}
+.orb.moon{box-shadow:0 0 0 7px rgba(210,218,255,.18),0 0 44px 8px rgba(200,210,255,.45)}
+.orb:active{cursor:grabbing}
+
+.nav{background:transparent;border-color:transparent;color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;transition:background .3s,color .3s}
+.nav .wrap{gap:20px}.nav ul a,.nav ul a:hover{color:inherit}.nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
+.nav .menu-btn{margin-left:0;color:inherit}.hero .hills .near{fill:var(--lilac)}.menu-btn span{background:currentColor}
+.nav.solid,.nav.open{background:var(--paper);color:var(--ink);border-color:var(--lilac-2)}
+.nav ul{margin-left:0;margin-inline-start:auto}.nav .more{display:none}.tools{display:flex;align-items:center;gap:12px}
+.hero{margin-top:-69px;padding:0;overflow:visible}
+.hero .wrap{position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;min-height:min(100vh,920px);padding-top:104px;padding-bottom:140px}
+.hero h1{font-size:clamp(2.6rem,4.9vw,4.5rem);text-wrap:balance}.hero h1 span,.hero h1 span:nth-child(n){color:#fff}
+.hero .lede,.hero .hero-note{color:#fff}.hero .btn-ghost{color:#fff}
+.hero .btn-play,[data-theme=dark] .hero .btn-play{background:#fff;color:#17122B}
+.dial .track,.dial .done{stroke-width:12}.node{width:50px;height:50px;margin:-25px 0 0 -25px;padding:0;border:0;cursor:pointer}
+.tm-btns button,.wk-f div,.y-stats div{min-width:0}
+.dphone{position:absolute;left:50%;top:50%;width:33%;aspect-ratio:9/18.6;transform:translate(-50%,-50%) perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;background:#17122B;border-radius:13% / 6.4%;padding:1.3%;box-shadow:0 40px 80px -20px rgba(5,8,40,.75),0 0 0 1.5px rgba(255,255,255,.25)}
+.dphone img{position:absolute;left:3.6%;top:1.75%;width:92.8%;height:96.5%;object-fit:cover;object-position:top;border-radius:9% / 4.6%;background:#EFE7F7;opacity:0;transform:scale(1.05);transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.3,1)}
+.dphone img.on{opacity:1;transform:none}
+.dcap{position:absolute;left:50%;bottom:9.5%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;min-width:176px;padding:11px 22px 12px;border-radius:20px;background:#fff;color:#17122B;text-decoration:none;text-align:center;box-shadow:0 20px 44px -14px rgba(5,8,40,.65);transition:transform .2s}
+.dcap:hover{transform:translateX(-50%) translateY(-3px)}
+.dcap time{font:800 2rem/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}.dcap b{font-weight:600;font-size:.95rem;margin-top:4px;line-height:1.25}
+.pick .lang{font-family:var(--body);color:inherit;cursor:pointer}.theme{border:0;cursor:pointer;padding:0}
+.help-btn{margin-top:26px}
+/* the second phone of each pair drifts as you scroll */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){@media (min-width:681px){
+ .shots .phone+.phone,.duo .d2,.collage .c2,.cards .s2,.custom .trio .phone:nth-child(2){animation:drift linear both;animation-timeline:view()}
+ .shots .phone:first-child:not(:only-child),.duo .d1,.collage .c1,.cards .s1,.custom .trio .phone:nth-child(3){animation:drift2 linear both;animation-timeline:view()}}
+ .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+}}
+@keyframes drift{from{translate:0 40px}to{translate:0 -40px}}@keyframes drift2{from{translate:0 -20px}to{translate:0 20px}}
+@keyframes rise{from{translate:0 330px}to{translate:0 0}}
+/* sunrise at the end of the page */
+.final .box{overflow:clip;background:linear-gradient(#32338C,#7A4C9C 45%,#E97F66 88%,#F7B27A);padding-bottom:150px;isolation:isolate}
+.final p{color:#fff}.final .btn-play,[data-theme=dark] .final .btn-play{background:#fff;color:#17122B}
+.rise{position:absolute;z-index:-1;inset-inline-end:16%;bottom:44px;width:190px;height:190px;border-radius:50%;background:#FFD45E;box-shadow:0 0 0 22px rgba(255,212,94,.22),0 0 120px 50px rgba(255,200,94,.65)}
+.fh{position:absolute;z-index:-1;left:0;right:0;bottom:-1px;width:100%;height:120px}.fh path{fill:#2A1F4F;opacity:.55}.fh path+path{opacity:1;fill:#17122B}
+/* other languages: details that exist only in English step aside */
+html:not([lang=en]) .en-only{display:none!important}
+html:not([lang=en]) .sec-head{margin-bottom:40px}
+[dir=rtl] :is(.ring-stage,.ui,.collage,.cards,.duo,.dial,.legend,.tabbar){direction:ltr}[dir=rtl] .tabbar{direction:rtl}[dir=rtl] .skip{left:auto;right:-999px}
+@media (min-width:1321px){.nav .wrap{max-width:1360px}}
+@media (max-width:1320px){.nav .more{display:list-item}.tools{margin-inline-start:auto}.nav.open ul{color:var(--ink)}}
+@media (max-width:1020px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;gap:36px;padding-top:112px;padding-bottom:120px}.dial{width:min(100%,560px)}.final .box{padding-bottom:190px}.rise{inset-inline-end:10%;width:130px;height:130px;bottom:78px}}
+@media (max-width:680px){.nav .wrap{gap:9px;padding:0 14px}.brand{font-size:1.02rem;gap:7px}.nav .brand img{height:26px}.lang{max-width:96px;padding:0 11px;font-size:.85rem;height:38px}.pick::after{inset-inline-end:12px;top:14px}.lang{padding-inline-end:26px!important}.theme{transform:scale(.9);margin-inline:-4px}.tools{gap:6px}.menu-btn{width:36px}
+ .node{width:38px;height:38px;margin:-19px 0 0 -19px}.node svg{width:18px;height:18px}.orb{width:40px;height:40px;margin:-20px 0 0 -20px}.dcap{min-width:140px;padding:8px 16px 9px}.dcap time{font-size:1.5rem}.dcap b{font-size:.84rem}.hero .wrap{padding-inline:18px}.hero h1{font-size:min(9.4vw,2.6rem)}.dcap{bottom:10.5%}}
+@media (max-width:400px){.brand{font-size:0}}
+@media (prefers-reduced-motion:reduce){.dphone,.dphone img,.theme *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -555,16 +643,15 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
       <li><a href="#workouts">Workouts</a></li>
       <li><a href="#yoga">Yoga</a></li>
       <li><a href="#steps">Steps &amp; Walks</a></li>
-      <li><a href="#features" data-tab="lists">Lists &amp; Notes</a></li>
-      <li><a href="#vitals">Body &amp; Sleep</a></li>
-      <li><a href="#customize">Customize</a></li>
+      <li class="more"><a href="#features" data-tab="lists">Lists &amp; Notes</a></li>
+      <li class="more"><a href="#vitals">Body &amp; Sleep</a></li>
+      <li class="more"><a href="#customize">Customize</a></li>
       <li><a href="#backup">Backup</a></li>
-      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="help.html">Help</a></li>
+      <li class="more"><a href="privacy.html">Privacy</a></li>
     </ul>
-    <a class="btn btn-play" data-play href="#download">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5z"/></svg>
-      Download on Google Play
-    </a>
+    <div class="tools"><span class="pick"><select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="gu">ગુજરાતી</option><option value="bn">বাংলা</option><option value="ru">Русский</option><option value="es">Español</option><option value="fr">Français</option><option value="in">Bahasa Indonesia</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="nl">Nederlands</option><option value="pt">Português</option><option value="it">Italiano</option><option value="ko">한국어</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="th">ไทย</option><option value="ur">اردو</option><option value="fa">فارسی</option><option value="ar">العربية</option><option value="he">עברית</option><option value="ps">پښتو</option><option value="zh">简体中文</option><option value="zh-rTW">繁體中文</option><option value="vi">Tiếng Việt</option></select></span>
+    <button class="theme" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><i></i></button></div>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -572,12 +659,12 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="hero" id="top">
+<section class="hero sky" id="top"><canvas id="stars" aria-hidden="true"></canvas>
+  <div class="clip" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 150" preserveAspectRatio="none"><path class="far" d="M0 78C180 10 330 24 520 70S880 118 1060 52s280-34 380 6v92H0z"/><path class="mid" d="M0 112c160-46 340-44 540-10s360 30 520-14 270-34 380-8v70H0z"/><path class="near" d="M0 140c220-34 420-30 660-10s520 14 780-18v38H0z"/></svg></div>
   <div class="wrap">
     <div>
-      <div class="pill">✨ Your ultimate life dashboard &amp; habit companion</div>
       <h1><span>Master your habits.</span><span>Track your health.</span><span>Own your day.</span></h1>
-      <p class="lede">Daily Tenure brings habit tracking, automatic walking sessions, gym workouts with timers that log themselves, guided yoga with a voice in your language, water, sleep and BMI, day planning, lists and notes, home-screen widgets and Google Drive backup into one fast, privacy-first Android app, in 24 languages.</p>
+      <p class="lede">Daily Tenure brings habit tracking, automatic walking sessions, gym workouts with timers that log themselves, guided yoga with a voice in your language, water, sleep and BMI, day planning, lists and notes, home-screen widgets and Google Drive backup into one fast, privacy-first Android app, in 28 languages.</p>
       <div class="cta-row">
         <a class="btn btn-play" data-play href="#download">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L6.5 2.64A1 1 0 0 0 5 3.5z"/></svg>
@@ -587,14 +674,11 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
       </div>
       <p class="hero-note">Free to download. Your data stays on your phone.</p>
     </div>
-
-    <div class="ring-stage" aria-hidden="true">
-      <svg class="ring" viewBox="0 0 200 200">
-        <circle class="ring-track" cx="100" cy="100" r="88" fill="none" stroke-width="9"/>
-        <circle class="ring-fill" cx="100" cy="100" r="88" fill="none" stroke-width="9" pathLength="1"/>
-      </svg>
-      <div class="phone"><img src="images/today-summary.webp" alt="" width="755" height="1280"></div>
-      <div class="ring-chip"><b>98%</b>of today's<br>step goal</div>
+    <div class="dial" id="dial">
+      <svg viewBox="0 0 600 600" aria-hidden="true"><g id="ticks"></g><circle class="track" cx="300" cy="300" r="240"/><path class="done" id="arc"/></svg>
+      <div class="dphone" id="dphone" aria-hidden="true"></div>
+      <a class="dcap" id="dcap" href="#today"><time id="clock">00:00</time><b id="cname"></b></a>
+      <div class="orb" id="orb" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0"></div>
     </div>
   </div>
 </section>
@@ -604,13 +688,13 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
   <div class="wrap">
     <div class="phone">
       <div class="pin-host">
-        <img src="images/today-summary.webp" alt="The Today's Summary card in Daily Tenure showing a level badge, a step ring at 4,919 of 5,000 steps, calories, distance, live speed, active time, the last walking session, averages, and habit, task and list progress" width="755" height="1280" loading="lazy">
-        <span class="pin" style="left:4%;top:21%" aria-hidden="true">1</span>
-        <span class="pin" style="left:4%;top:42%" aria-hidden="true">2</span>
-        <span class="pin" style="left:96%;top:40%" aria-hidden="true">3</span>
-        <span class="pin" style="left:4%;top:64%" aria-hidden="true">4</span>
-        <span class="pin" style="left:4%;top:77%" aria-hidden="true">5</span>
-        <span class="pin" style="left:4%;top:91%" aria-hidden="true">6</span>
+        <img src="images/today-summary.webp" alt="The Today's Summary card in Daily Tenure showing a level badge, a step ring at 4,919 of 5,000 steps, calories, distance, live speed, active time, the last walking session, averages, and habit, task and list progress" width="864" height="1920" loading="lazy">
+        <span class="pin" style="left:4%;top:23%" aria-hidden="true">1</span>
+        <span class="pin" style="left:7%;top:39.4%" aria-hidden="true">2</span>
+        <span class="pin" style="left:96%;top:39.4%" aria-hidden="true">3</span>
+        <span class="pin" style="left:4%;top:56.6%" aria-hidden="true">4</span>
+        <span class="pin" style="left:4%;top:70.4%" aria-hidden="true">5</span>
+        <span class="pin" style="left:4%;top:87.4%" aria-hidden="true">6</span>
       </div>
     </div>
     <div>
@@ -619,7 +703,7 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
         <p class="lede">Open the app and Today's Summary tells you how your day is going: steps, walks, habits and tasks, updated live as you move.</p>
       </div>
       <ol class="parts">
-        <li><div><h3>Level and tier</h3><p>Your level and title, like Lvl 3 Habit Maestro, grow with every step you walk and every habit you keep. Your tier shows how far you've come.</p></div></li>
+        <li><div><h3>Level and tier</h3><p>Your level and title, like Lvl 3 Habit Maestro, grow with every step you walk. Your tier shows how far you've come.</p></div></li>
         <li><div><h3>Step ring</h3><p>Today's steps against your daily goal. The ring fills as you walk, so you can see at a glance how close you are.</p></div></li>
         <li><div><h3>Calories, distance, speed and active time</h3><p>Calories burned, kilometres covered, your live walking speed and the minutes you've spent moving today.</p></div></li>
         <li><div><h3>Last walking session</h3><p>Your most recent walk with its pace type (stroll, moderate or brisk), start time, duration, distance and average speed. Tap it for the full session.</p></div></li>
@@ -672,8 +756,8 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
         </ul>
       </div>
       <div class="shots">
-        <div class="phone"><img src="images/plan-timeline.webp" alt="Plan Timeline for Sunday, December 6: Wake up, Morning Walk, Workout and Team stand-up completed, a live 3:01 PM marker with a 2 hour 29 minute gap to plan, and a Grocery trip starting soon" width="780" height="1688" loading="lazy"></div>
-        <div class="phone"><img src="images/plan-all.webp" alt="All Plans view with 42 pending plans such as Grocery trip today, Read 30 minutes daily, Morning Walk, Workout on Monday and Thursday, Team stand-up on weekdays, and 29 completed" width="780" height="1688" loading="lazy"></div>
+        <div class="phone"><img src="images/plan-timeline.webp" alt="Plan Timeline for Wednesday, December 23: Wake up, Morning Walk and Team stand-up completed, a live 2:32 PM marker with a 1 hour 28 minute gap to plan, then Grocery trip, Workout and Wind down" width="864" height="1920" loading="lazy"></div>
+        <div class="phone"><img src="images/plan-all.webp" alt="All Plans view with 5 pending plans such as Grocery trip today, Workout on Monday and Thursday and Read 30 minutes daily, and 2 completed" width="864" height="1920" loading="lazy"></div>
       </div>
     </div>
 
@@ -773,9 +857,9 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
     <div class="panel" role="tabpanel" id="p-achievements" aria-labelledby="t-achievements" hidden>
       <div>
         <h3>Level up as you go</h3>
-        <p>Every step and every habit counts towards your next level. Unlock step badges from 3K to 70K, and now workout badges too: from your first workout to tonnes lifted.</p>
+        <p>Every step counts towards your next level. Unlock step badges from 3K to 70K, and now workout badges too: from your first workout to tonnes lifted.</p>
         <ul class="ticks">
-          <li><span><b>Levels and tiers</b> from Beginner to Elite, with your next milestone</span></li>
+          <li><span><b>Levels and tiers</b> from Beginner to Immortal, with your next milestone</span></li>
           <li><span><b>Step badges</b> like Away from Sofa, Healthy Day, Hiker and Explorer</span></li>
           <li><span><b>Workout badges</b> for workouts done, streaks, goal weeks, training time, weight lifted, timer rounds and every style</span></li>
           <li><span><b>New badge pop-ups</b> the moment you earn one</span></li>
@@ -880,12 +964,12 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
   <div class="wrap">
     <div>
       <h2>Track every step and every walk</h2>
-      <p class="lede" style="margin-top:20px">Your phone's step sensor counts in the background. Walks are recorded as sessions on their own, or you can add one yourself any time.</p>
+      <p class="lede" style="margin-top:20px">Your phone's step sensor counts in the background. Walks are recorded as sessions on their own.</p>
       <ul class="ticks">
-        <li><span><b>Automatic and manual walking sessions</b> with steps, distance, duration, pace and walk type</span></li>
-        <li><span><b>Your own session rules</b>: count by time or by steps, and choose the breaks allowed</span></li>
+        <li><span><b>Automatic walking sessions</b> with steps, distance, duration, pace and walk type</span></li>
+        <li><span><b>Your own session rules</b>: count by time, steps or distance, and choose the breaks allowed</span></li>
         <li><span><b>Charts by hour, day, week, month and year</b>, with a lifetime total and daily log</span></li>
-        <li><span><b>Spoken milestones</b> every 1,000 steps, which stay quiet during calls</span></li>
+        <li><span><b>Spoken milestones</b> for steps, distance, calories or active time, which stay quiet during calls</span></li>
       </ul>
       <div class="yesterday"><b>105%</b><span>Compare with yesterday at this exact time,<br>so you know if you're ahead.</span></div>
     </div>
@@ -976,8 +1060,8 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
       <h2>Every walk, explained</h2>
       <p class="lede" style="margin-top:20px">Daily Tenure doesn't just count steps. It notices real walks, records each one as a session, and shows you exactly how you walked.</p>
       <ol class="parts">
-        <li><div><h3>You set the rules</h3><p>Count a session by time or by steps, choose the minimum, and decide how long a pause can be. Rules lock when a walk starts, so nothing changes halfway. <i style="color:var(--violet);font-style:normal;font-weight:600">Tap Time or Steps on the screen to try it.</i></p></div></li>
-        <li><div><h3>It records itself</h3><p>Just walk. Once you pass your minimum, the session is saved in the background with its start and end time. Forgot your phone? Add a walk yourself.</p></div></li>
+        <li><div><h3>You set the rules</h3><p>Count a session by time, steps or distance, choose the minimum, and decide how long a pause can be. Rules lock when a walk starts, so nothing changes halfway. <i style="color:var(--violet);font-style:normal;font-weight:600">Tap Time or Steps on the screen to try it.</i></p></div></li>
+        <li><div><h3>It records itself</h3><p>Just walk. Once you pass your minimum, the session is saved in the background with its start and end time.</p></div></li>
         <li><div><h3>See how you walked</h3><p>Steps, distance, average speed, cadence in steps per minute, calories and breaks, plus a chart that marks the exact minute you hit your target.</p></div></li>
         <li><div><h3>Know your pace</h3><p>Every walk is placed on a scale from stroll to brisk, power and run, with a short tip on what that walk did for you.</p></div></li>
         <li><div><h3>Look back and share</h3><p>Pick 7, 15, 30, 45, 60 or 90 days, or your own date range, and turn it into a summary card to share.</p></div></li>
@@ -1027,7 +1111,7 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
           <li><span><b>Waist target</b> and waist-to-height ratio, aiming for under half your height</span></li>
         </ul>
       </div>
-      <img class="bmi-img" src="images/body-bmi.webp" alt="Height, waist and weight cards with change since last reading, and a BMI scale with ideal weight range" width="760" height="994" loading="lazy">
+      <img class="bmi-img" src="images/body-bmi.webp" alt="Height, waist and weight cards, a BMI scale at 22.1 with ideal weight range, and waist metrics" width="864" height="1920" loading="lazy">
     </div>
 
     <div class="rest">
@@ -1121,7 +1205,7 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
         <div><h3><span class="dot" style="background:var(--ink)"></span>App lock</h3><p>Fingerprint, face unlock or a PIN every time the app opens.</p></div>
         <div><h3><span class="dot" style="background:var(--teal)"></span>Clear permissions</h3><p>See and manage step tracking, notifications, alarms and background access in one screen.</p></div>
       </div>
-      <div class="gdata" id="google-data">
+      <div class="gdata" id="google-data" lang="en" dir="ltr">
         <h3>How Daily Tenure uses your Google data</h3>
         <p>Daily Tenure uses Google Sign-In only for optional Google Drive backup. It asks for Google's limited <strong>drive.file</strong> permission, so it can only see and manage the "Daily Tenure Backup" folder and the backup files it creates itself. Backups are encrypted on your phone with a password only you know, then go straight to your own Google Drive. We never receive a copy and cannot read your backups. You can disconnect at any time in the app, or remove access in your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account permissions</a>.</p>
         <p>Daily Tenure's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Read the full <a href="privacy.html#cloud">Privacy Policy</a>.</p>
@@ -1180,12 +1264,12 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
       <p class="lede" style="margin-top:20px">Show only the pages you use, in the order you like. Pick your language, theme, font and units, and set your own daily goals.</p>
       <ul class="ticks">
         <li><span><b>Page Customization</b>: drag to reorder Lifestyle, Habits, Plan, Lists, Yoga, Fitness and Achievements, and switch off any you don't need. Reset to default any time.</span></li>
-        <li><span><b>24 languages</b>, from Hindi and Bengali to Arabic, Chinese, French and German</span></li>
+        <li><span><b>28 languages</b>, from Hindi and Bengali to Arabic, Chinese, French and German</span></li>
         <li><span><b>Four themes</b>: follow your phone, Light, Dark or Pure Black for OLED screens</span></li>
         <li><span><b>App font and text size</b> for the whole app</span></li>
         <li><span><b>Your goals and units</b>: steps, water and sleep targets, your units and the first day of your week</span></li>
       </ul>
-      <div class="langs" aria-label="Some of the languages"><span>English</span><span>हिन्दी</span><span>বাংলা</span><span>العربية</span><span>简体中文</span><span>Français</span><span>Deutsch</span><span>+ 17 more</span></div>
+      <div class="langs" aria-label="Some of the languages"><span>English</span><span>हिन्दी</span><span>বাংলা</span><span>العربية</span><span>简体中文</span><span>Français</span><span>Deutsch</span><span>+ 21 more</span></div>
     </div>
     <div class="trio">
       <div class="phone"><img src="images/page-customization.webp" alt="Page Customization: reorder and show or hide Lifestyle, Habits, Plan, Lists, Yoga, Fitness and Achievements pages" width="576" height="1174" loading="lazy"></div>
@@ -1201,21 +1285,22 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
     <div>
       <h2>Questions, answered</h2>
       <p class="lede" style="margin-top:18px">Can't find what you need? Email <a href="mailto:dailytenure@gmail.com">dailytenure@gmail.com</a>.</p>
+      <a class="btn btn-play help-btn" href="help.html">See all help</a>
     </div>
-    <div>
-      <details><summary>Is Daily Tenure free to use?</summary><p>Yes. Daily Tenure is free to download and use, including habit tracking, step counting and body vitals.</p></details>
+    <div id="faqs">
+      <details><summary>Is Daily Tenure free to use?</summary><p>Yes. Daily Tenure is free to download and use, including habit tracking, step counting, yoga and workouts.</p></details>
       <details><summary>Do I have to log anything when I use the workout timer?</summary><p>No. When you start a workout with the timer, every round that finishes is counted and the whole session is saved to your workout log when you're done. Adding how hard it felt or a note is optional.</p></details>
       <details><summary>Can I work out without the timer?</summary><p>Yes. Choose Log myself to tick off sets with your weight and reps. Your last weights are shown next to each set, and a rest countdown starts when you tick one.</p></details>
       <details><summary>I edited the ready-made sets. Can I get the originals back?</summary><p>Yes. Tap Set default on the ready-made sets screen and every set goes back to how it came with the app, including any you deleted. Your own workouts and your log are not touched. You can also reset a single set from its edit screen.</p></details>
       <details><summary>How is my weekly workout goal set?</summary><p>Long-press a day on the Workouts week strip and pick the workouts for that day. Your weekly goal is the number of workouts you planned. If you don't plan any, the goal is 5 workouts a week.</p></details>
-      <details><summary>Can I share my walking sessions on social media?</summary><p>Yes. Every walking session, automatic or added by you, has a Share button that creates a card with your stats, pace, distance and profile badge, ready for Instagram, WhatsApp, Facebook or stories.</p></details>
-      <details><summary>How do walking sessions work?</summary><p>The step counter notices when you start walking and records a session in the background once you pass your minimum. You choose whether a session counts by time or by steps, the minimum, and how long a break can be. The rules lock when a walk starts, so nothing changes halfway. You can also add a walk yourself with your own steps, distance and duration.</p></details>
+      <details><summary>Can I share my walking sessions on social media?</summary><p>Yes. Every walking session has a Share button that creates a card with your stats, pace, distance and profile badge, ready for Instagram, WhatsApp, Facebook or stories.</p></details>
+      <details><summary>How do walking sessions work?</summary><p>The step counter notices when you start walking and records a session in the background once you pass your minimum. You choose whether a session counts by time, steps or distance, the minimum, and how long a break can be. The rules lock when a walk starts, so nothing changes halfway.</p></details>
       <details><summary>What does a walking session show?</summary><p>Steps, distance, active time, average speed and cadence (steps per minute), your pace type from stroll to run, calories, breaks, and a chart with the exact minute you reached your target.</p></details>
       <details><summary>Does yoga guide me with a voice?</summary><p>Yes. Every session talks you through each step: when to breathe in, hold and breathe out. Pick the voice language you're most comfortable with, and add a soft background sound like a singing bowl, Om drone, rain or ocean.</p></details>
       <details><summary>What is the difference between Surya and Chandra?</summary><p>Surya practices are energising breath and movement for mornings and midday. Chandra practices are slow and cooling, for evenings, stress and sleep. The app suggests one for the time of day.</p></details>
       <details><summary>How does Google Drive backup work?</summary><p>You sign in with your Google account and Daily Tenure creates a Daily Tenure Backup folder in your own Drive. It uses Google's limited drive.file permission, so it saves backups there and can't open any of your other files. Each backup is encrypted on your phone with your own password, goes directly to your Drive and is never sent to us. See the <a href="privacy.html#cloud">Privacy Policy</a> for details.</p></details>
       <details><summary>Why does the app need permission for alarms and reminders?</summary><p>It lets habit reminders, plan reminders and water alarms ring at the exact minute, even when your phone is idle or in battery saver.</p></details>
-      <details><summary>Which languages is Daily Tenure available in?</summary><p>24 languages, including English, Hindi, Bengali, Arabic, Chinese, French and German. Change it any time in Settings, under App Language.</p></details>
+      <details><summary>Which languages is Daily Tenure available in?</summary><p>28 languages, including English, Hindi, Bengali, Arabic, Chinese, French and German. Change it any time in Settings, under App Language.</p></details>
       <details><summary>Can I hide pages I don't use?</summary><p>Yes. Open Settings, then Page Customization. Drag pages into the order you like and switch off the ones you don't need. Reset to default brings everything back.</p></details>
       <details><summary>Can I lock the app to protect my privacy?</summary><p>Yes. Turn on App Lock in Settings to require your fingerprint, face unlock or a PIN each time the app opens.</p></details>
     </div>
@@ -1225,7 +1310,7 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
 <!-- ============ FINAL CTA ============ -->
 <section class="final" id="download">
   <div class="wrap">
-    <div class="box">
+    <div class="box"><i class="rise" aria-hidden="true"></i><svg class="fh" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 78C180 10 330 24 520 70S880 118 1060 52s280-34 380 6v92H0z"/><path d="M0 112c160-46 340-44 540-10s360 30 520-14 270-34 380-8v70H0z"/></svg>
       <div>
         <h2>Start your tenure today</h2>
         <p>Download Daily Tenure, set your step goal and add your first habit. It takes less than a minute.</p>
@@ -1264,7 +1349,7 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
       <div>
         <h4>Support</h4>
         <ul>
-          <li><a href="#faq">Help center</a></li>
+          <li><a href="help.html">Help center</a></li>
           <li><a href="#privacy">Permissions guide</a></li>
           <li><a href="mailto:dailytenure@gmail.com">Contact us</a></li>
         </ul>
@@ -1278,7 +1363,7 @@ footer{border-top:1px solid var(--lilac-2);padding:64px 0 40px;font-size:.95rem}
         </ul>
       </div>
     </div>
-    <div class="legal">
+    <div class="legal" lang="en" dir="ltr">
       <p>© 2026 Daily Tenure. All rights reserved.</p>
       <p>Daily Tenure is designed for wellness, fitness and habit tracking. It is not a medical device. Always consult a medical professional for health and fitness decisions.</p>
     </div>
@@ -1396,7 +1481,7 @@ tabs.forEach((t, i) => {
     if (n) { e.preventDefault(); selectTab(n, true); }
   });
 });
-/* "Planner & Meds" in the menu opens the Plan tab */
+/* Menu links with data-tab open that feature tab */
 document.querySelectorAll("[data-tab]").forEach(a => a.addEventListener("click", () => {
   const t = document.getElementById("t-" + a.dataset.tab);
   if (t) selectTab(t);
@@ -1491,6 +1576,7 @@ const ySec = document.getElementById("yoga");
 const yLive = document.getElementById("ylive");
 const $ = id => document.getElementById(id);
 const yt = { orb: $("yt-orb"), num: $("yt-num"), cue: $("yt-cue"), sub: $("yt-sub"), time: $("yt-time"), name: $("yt-name"), ring: $("yt-ring"), pause: $("yt-pause") };
+const PL = { pause: "Pause", resume: "Resume", hear: "Hear the voice" };
 let yMode = "chandra", yLang = "en", yVoice = false;
 const S = { stage: "ready", phase: -1, left: 3, dur: 3, elapsed: 0, running: true, visible: false, last: 0 };
 
@@ -1501,7 +1587,7 @@ function speak(text) {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = CUES[yLang].code; u.rate = .85; u.pitch = 1;
-  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(yLang));
+  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(CUES[yLang].code.toLowerCase().split("-")[0]));
   if (v) u.voice = v;
   speechSynthesis.speak(u);
 }
@@ -1549,7 +1635,7 @@ function renderClock() {
 
 function setRunning(on) {
   S.running = on;
-  yt.pause.textContent = on ? "❚❚ Pause" : "▶ Resume";
+  yt.pause.textContent = on ? "❚❚ " + PL.pause : "▶ " + PL.resume;
   if (!on) {
     const cur = getComputedStyle(yt.orb).transform;
     yt.orb.style.transition = "none"; yt.orb.style.transform = cur;
@@ -1599,7 +1685,7 @@ if (!("speechSynthesis" in window)) vBtn.hidden = true;
 vBtn.addEventListener("click", () => {
   yVoice = !yVoice;
   vBtn.setAttribute("aria-pressed", yVoice);
-  $("y-voice-t").textContent = yVoice ? "Voice on" : "Hear the voice";
+  $("y-voice-t").textContent = (yVoice ? "✓ " : "") + PL.hear;
   if (yVoice) speak(cueText(S.stage)); else speechSynthesis.cancel();
 });
 
@@ -1611,6 +1697,98 @@ if ("IntersectionObserver" in window) {
     if (!S.visible && yVoice) speechSynthesis.cancel();
   }, { threshold: .2 }).observe($("yt"));
 } else { S.visible = true; requestAnimationFrame(tick); }
+
+/* ================= SKY, DIAL, THEME, LANGUAGES ================= */
+(() => {
+const $q=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const ICON={general:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',habits:'<path d="M4 12.5l5 5L20 6.5"/>',health:'<path d="M12 20S4 15 4 9.3A4.2 4.2 0 0112 7.5 4.2 4.2 0 0120 9.300C20 15 12 20 12 20z"/>',plan:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',lists:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',yoga:'<circle cx="12" cy="5" r="2"/><path d="M12 8v6M5 14l7-5 7 5M4 19c3-4 13-4 16 0H4z"/>',fitness:'<path d="M3 9.500v5M6.5 7v10M17.5 7v10M21 9.500v5M6.5 12h11"/>',achievements:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 5H4c0 4 2 5 4 5M16 5h4c0 4-2 5-4 5M12 13v4M8.5 20h7"/>',settings:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',backup:'<path d="M7 18a4 4 0 01-.500-8A6 6 0 0118 9.500a4.3 4.3 0 01-.500 8.500zM12 15v-5M9.8 12l2.2-2.2 2.2 2.2"/>',walk:'<circle cx="13" cy="4.5" r="2"/><path d="M12.5 9l-3.5 2.500V15M12.5 9l1 5-3 7M13.5 14l3.5 7M13 9.500l3 2.500h3"/>',today:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.600L7 7M17 17l1.4 1.400M5.6 18.400L7 17M17 7l1.4-1.4"/>'};
+const NODES=[{"k": "yoga", "h": 6.25, "i": "yoga-surya", "a": "#yoga", "ic": "yoga", "n": "Surya yoga", "t": ""}, {"k": "steps", "h": 8, "i": "walk-session-detail", "a": "#steps", "ic": "walk", "n": "Walking sessions", "t": ""}, {"k": "habits", "h": 9.75, "i": "habit-detail", "a": "#features", "ic": "habits", "n": "Habits", "t": "habits"}, {"k": "plan", "h": 11.5, "i": "plan-timeline", "a": "#features", "ic": "plan", "n": "Plan", "t": "plan"}, {"k": "today", "h": 13.25, "i": "today-summary", "a": "#today", "ic": "today", "n": "Today's Summary", "t": ""}, {"k": "lists", "h": 15, "i": "lists-all", "a": "#features", "ic": "lists", "n": "Lists and notes", "t": "lists"}, {"k": "fitness", "h": 17, "i": "workout-home", "a": "#workouts", "ic": "fitness", "n": "Workouts", "t": ""}, {"k": "achievements", "h": 19, "i": "achievements", "a": "#features", "ic": "achievements", "n": "Achievements", "t": "achievements"}, {"k": "moon", "h": 21, "i": "yoga-chandra", "a": "#yoga", "ic": "yoga", "n": "Chandra yoga", "t": ""}, {"k": "backup", "h": 23, "i": "backup", "a": "#backup", "ic": "backup", "n": "Backup", "t": ""}];
+const el=h=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstElementChild};
+let loc="en",names=NODES.map(n=>n.n);
+/* ---- sky ---- */
+const SKY=[[0,"070B24","0F1740","1D2A63"],[5,"141445","3B2A78","8A4A86"],[6.5,"32338C","7A4C9C","E97F66"],[7.5,"24469E","5661B8","E3AFC6"],[8.5,"174FAE","2F6FCB","8FC3EE"],[13,"1552B8","2A72CE","9CCFF2"],[15.5,"1C4EAE","3C68C6","B5CFEE"],[16.7,"2A459B","6A57AE","E9A9A6"],[17.5,"30388A","7D4A98","F28A55"],[18.5,"33256F","8E3F74","EE5A40"],[20.5,"12133F","2B2466","5A3A86"],[24,"070B24","0F1740","1D2A63"]];
+const hx=s=>[0,2,4].map(i=>parseInt(s.substr(i,2),16));
+function sky(h){let i=0;while(SKY[i+1][0]<h)i++;const a=SKY[i],b=SKY[i+1],t=(h-a[0])/(b[0]-a[0]);return[1,2,3].map(k=>{const p=hx(a[k]),q=hx(b[k]);return"rgb("+p.map((v,j)=>Math.round(v+(q[j]-v)*t))+")"})}
+const cv=$q("#stars"),cx=cv.getContext("2d");let stars=[],night=1;
+function sizeStars(){const r=$q("#top").getBoundingClientRect();cv.width=r.width;cv.height=r.height;stars=Array.from({length:Math.min(170,r.width/8)},()=>[Math.random()*r.width,Math.random()**1.4*r.height*.8,Math.random()*1.3+.4,Math.random()*6.3])}
+let skySeen=true;
+function drawStars(t){cx.clearRect(0,0,cv.width,cv.height);if(night<.02)return;cx.fillStyle="#fff";for(const s of stars){cx.globalAlpha=night*(calm?.7:.55+.45*Math.sin(t/900+s[3]));cx.beginPath();cx.arc(s[0],s[1],s[2],0,7);cx.fill()}}
+
+
+/* ---- dial ---- */
+let hour=0,active=-1;const dial=$q("#dial"),orb=$q("#orb"),ph=$q("#dphone");
+const RR=240,pt=(h,r)=>{const a=(h-18)/24*2*Math.PI;return[300+r*Math.cos(a),300+r*Math.sin(a)]};
+$q("#ticks").innerHTML=Array.from({length:48},(_,i)=>{const h=i/2,a=pt(h,227),b=pt(h,h%6?221:213);return`<line class="tick${h%6?"":" q"}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`}).join("");
+NODES.forEach((n,i)=>{const p=pt(n.h,290),b=el(`<button class="node" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n.ic]}</svg></button>`);b.style.left=p[0]/6+"%";b.style.top=p[1]/6+"%";b.onclick=()=>travel(n.h,700);dial.append(b);n.b=b;
+ n.img=el('<img alt="">');n.img.onerror=()=>{if(!n.r){n.r=1;n.img.src=n.i+".webp"}};ph.append(n.img)});
+const need=n=>{if(!n.s){n.s=1;n.img.src="images/"+n.i+".webp"}};
+const fmtH=h=>new Date(2026,0,1,0,Math.round(h*60)%1440).toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+function setHour(h){hour=((h%24)+24)%24;const c=sky(hour),s=$q("#top").style;s.setProperty("--s1",c[0]);s.setProperty("--s2",c[1]);s.setProperty("--s3",c[2]);
+ night=Math.max(0,Math.min(1,hour<12?(6.6-hour)/1.6:(hour-18.2)/2));
+ const p=pt(hour,RR);orb.style.left=p[0]/6+"%";orb.style.top=p[1]/6+"%";orb.style.setProperty("--moon",Math.max(0,Math.min(1,hour<12?(6-hour)/.8:(hour-18.2)/.8)));orb.classList.toggle("moon",hour<5.6||hour>18.6);
+ $q("#arc").setAttribute("d",hour>.02?`M${pt(0,RR)}A${RR} ${RR} 0 ${hour>12?1:0} 1 ${p}`:"");
+ $q("#clock").textContent=fmtH(hour);orb.setAttribute("aria-valuenow",Math.round(hour*60));orb.setAttribute("aria-valuetext",fmtH(hour));
+ let best=0,m=99;NODES.forEach((n,i)=>{let d=Math.abs(n.h-hour);d=Math.min(d,24-d);if(d<m){m=d;best=i}});
+ if(best!==active){active=best;const n=NODES[best];need(n);NODES.forEach((o,i)=>{o.b.classList.toggle("on",i===best);o.img.classList.toggle("on",i===best)});cap()}}
+function cap(){const n=NODES[active];$q("#cname").textContent=names[active];$q("#dcap").href=n.a;NODES.forEach((o,i)=>{o.b.setAttribute("aria-label",names[i]);o.b.title=names[i]})}
+$q("#dcap").addEventListener("click",()=>{const n=NODES[active];if(n.t)selectTab(document.getElementById("t-"+(n.t==="fitness"?"timer":n.t)))});
+let trip=0;function travel(to,ms,from=hour,long){cancelAnimationFrame(trip);if(calm)return setHour(to);let d=to-from;if(!long){if(d>12)d-=24;if(d<-12)d+=24}const t0=performance.now();(function f(t){const x=Math.min(1,Math.max(0,(t-t0)/ms)),e=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;setHour(from+d*e);if(x<1)trip=requestAnimationFrame(f)})(t0)}
+const fromPt=e=>{const r=dial.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2);return(a/(2*Math.PI)*24+18+24)%24};
+let drag=false;orb.addEventListener("pointerdown",e=>{drag=true;cancelAnimationFrame(trip);orb.setPointerCapture(e.pointerId);e.preventDefault();orb.focus({preventScroll:true})});
+orb.addEventListener("pointermove",e=>{if(drag)setHour(fromPt(e))});["pointerup","pointercancel"].forEach(n=>orb.addEventListener(n,()=>drag=false));
+dial.addEventListener("click",e=>{if(e.target.closest(".node,.orb,a"))return;const r=dial.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)/r.width;if(d>.29&&d<.4)travel(fromPt(e),500)});
+orb.addEventListener("keydown",e=>{const m={ArrowRight:.25,ArrowUp:.25,ArrowLeft:-.25,ArrowDown:-.25,PageUp:1.5,PageDown:-1.5}[e.key];if(m){e.preventDefault();cancelAnimationFrame(trip);setHour(hour+m)}});
+
+
+if(matchMedia("(hover:hover)").matches&&!calm)$q("#top").addEventListener("pointermove",e=>{const r=dial.getBoundingClientRect();ph.style.setProperty("--ry",Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/r.width))*12+"deg");ph.style.setProperty("--rx",-Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/r.height))*9+"deg")});
+
+/* ---- theme slider: tap or drag ---- */
+const th=$q("#theme"),root=document.documentElement;
+function setTheme(t,save){root.dataset.theme=t;th.setAttribute("aria-checked",t==="dark");if(save)try{localStorage.setItem("dt-theme",t)}catch(e){}}
+setTheme(root.dataset.theme);let tx=null,moved=false;
+th.addEventListener("pointerdown",e=>{tx=e.clientX;moved=false;th.setPointerCapture(e.pointerId)});
+th.addEventListener("pointermove",e=>{if(tx===null)return;const d=e.clientX-tx;if(Math.abs(d)>4||moved){moved=true;th.classList.add("drag");th.style.setProperty("--p",Math.max(0,Math.min(1,(root.dataset.theme==="dark"?1:0)+d/36)))}});
+const drop=()=>{if(tx===null)return;tx=null;th.classList.remove("drag");if(moved){const p=+th.style.getPropertyValue("--p");th.style.removeProperty("--p");setTheme(p>.5?"dark":"light",true)}};
+th.addEventListener("pointerup",drop);th.addEventListener("pointercancel",drop);
+th.addEventListener("click",()=>{if(moved){moved=false;return}setTheme(root.dataset.theme==="dark"?"light":"dark",true)});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",e=>{let s;try{s=localStorage.getItem("dt-theme")}catch(x){}if(!s)setTheme(e.matches?"dark":"light")});
+
+
+/* ---- languages: English lives in the page; the others load from home-lang/ ---- */
+const SEL=["#menu li:nth-child(1) a", "#menu li:nth-child(2) a", "#menu li:nth-child(3) a", "#menu li:nth-child(4) a", "#menu li:nth-child(5) a", "#menu li:nth-child(6) a", "#menu li:nth-child(7) a", "#menu li:nth-child(8) a", "#menu li:nth-child(9) a", "#menu li:nth-child(10) a", ".hero .lede", ".hero-note", ".hero .btn-ghost", "#today h2", "#today .lede", "#today .parts li:nth-child(1) h3", "#today .parts li:nth-child(2) h3", "#today .parts li:nth-child(3) h3", "#today .parts li:nth-child(4) h3", "#today .parts li:nth-child(5) h3", "#today .parts li:nth-child(6) h3", "#features .sec-head h2", "#t-habits", "#t-plan", "#t-lists", "#t-timer", "#t-yoga", "#t-achievements", "#p-habits h3", "#p-habits p", "#p-plan h3", "#p-plan p", "#p-lists h3", "#p-lists h3+p", "#p-timer h3", "#p-yoga h3", "#p-yoga h3+p", "#p-achievements h3", "#p-achievements p", "#workouts h2", "#workouts .lede", "#workouts .d1 figcaption", "#workouts .d2 figcaption", ".flow li:nth-child(1) h4", ".flow li:nth-child(2) h4", ".flow li:nth-child(3) h4", ".flow li:nth-child(4) h4", ".gym-split:not(.rev) h3", ".gym-split:not(.rev) .gym-text p", ".gym-split.rev h3", ".gym-split.rev h3+p", "#steps .wrap:not(.walk-deep) h2", "#steps .wrap:not(.walk-deep) .lede", ".walk-deep h2", ".walk-deep .lede", "#share h2", "#vitals .sec-head h2", "#vitals .sec-head .lede", "#vitals .rest.first h3", "#vitals .rest.first p", "#vitals .rest:not(.first) h3", "#yoga h2", "#yoga .lede", ".y-ctrl>div:nth-child(1) .y-cl", ".y-ctrl>div:nth-child(2) .y-cl", ".y-opts [data-mode=surya]", ".y-opts [data-mode=chandra]", "#yt-next", "#yt-end", "#backup h2", "#backup .lede", "#widgets h2", "#widgets .sec-head .lede", ".widget:nth-child(1) h3", ".widget:nth-child(2) h3", ".widget:nth-child(3) h3", ".widget:nth-child(4) h3", "#customize h2", "#customize .lede", "#customize .langs span:last-child", "#faq h2", ".help-btn", "#download h2", "#download p", ".foot .tag", ".foot>div:nth-child(2) h4", ".foot>div:nth-child(3) h4", ".foot>div:nth-child(4) h4", ".foot a[href=\"#features\"]", ".foot a[href=\"#workouts\"]", ".foot a[href=\"#steps\"]", ".foot a[href=\"#yoga\"]", ".foot a[href=\"#vitals\"]", ".foot a[href=\"#backup\"]", ".foot a[href=\"#widgets\"]", ".foot a[href=\"#customize\"]", ".foot a[href=\"help.html\"]", ".foot a[href=\"#privacy\"]", ".foot a[href^=mailto]", ".foot a[href=\"privacy.html\"]", ".facts>div:nth-child(1) h3", ".facts>div:nth-child(1) p", ".facts>div:nth-child(2) h3", ".facts>div:nth-child(2) p", ".facts>div:nth-child(4) h3", ".facts>div:nth-child(4) p", ".facts>div:nth-child(5) h3", ".facts>div:nth-child(5) p", ".facts>div:nth-child(6) h3", ".facts>div:nth-child(6) p"],LISTS=["#p-habits .ticks", "#p-plan .ticks", "#p-lists .ticks", "#p-timer .ticks", "#p-yoga .ticks", "#p-achievements .ticks", "#steps .wrap:not(.walk-deep) .ticks", "#vitals .rest:not(.first) .ticks", "#yoga .ticks", "#customize .ticks"],HIDE=[".btn-play small", "#today .parts p", "#features .sec-head .lede", "#p-timer p", ".y-link", "#workouts .pill", "#workouts .gym-intro .ticks", ".gym-block:not(.gym-split)>h3", ".gym-block:not(.gym-split)>p", ".flow p", ".legend", ".gym-split.rev .legend+p", ".yesterday", ".walk-deep .pill", ".walk-deep .parts", "#share .lede", "#share .ticks", "#vitals .rest.first .ticks", "#vitals .rest:not(.first) p", "#yoga .pill", ".y-voice small", ".facts>div:nth-child(3)", ".widget p"];
+HIDE.forEach(s=>$$(s).forEach(e=>e.classList.add("en-only")));
+const first=s=>$q(s),EN={m:SEL.map(s=>first(s)?.innerHTML),u:LISTS.map(s=>first(s)?.innerHTML),h1:$q(".hero h1").innerHTML,faq:$q("#faqs").innerHTML,contact:$q("#faq .lede").innerHTML,names,title:document.title,pl:{...PL}};
+const RTL=["ar","fa","he","ps","ur"],PLAIN=["en","de","es","fr","in","it","nl","pl","pt","tr","vi"],TAG={in:"id",zh:"zh-Hans","zh-rTW":"zh-Hant"},SAY={in:"id-ID",zh:"zh-CN","zh-rTW":"zh-TW",pt:"pt-PT",he:"he-IL",bn:"bn-IN",te:"te-IN",kn:"kn-IN"};window.HOME_LANG={};
+const escH=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function norm(l){if(!l)return"";const s=l.replace("_","-").toLowerCase();if(s.startsWith("zh"))return/tw|hk|mo|hant/.test(s)?"zh-rTW":"zh";const b=s.split("-")[0],m={id:"in",iw:"he"}[b]||b;return[...$q("#lang").options].some(o=>o.value===m)?m:""}
+let want="";
+function setLang(c,save){want=c;const use=d=>{if(want!==c)return;const en=c==="en",h=document.documentElement;loc=TAG[c]||c;h.lang=loc;h.dir=RTL.includes(c)?"rtl":"ltr";h.classList.toggle("script",!PLAIN.includes(c));$q("#lang").value=c;
+  SEL.forEach((s,i)=>{const e=first(s);if(!e)return;if(en)e.innerHTML=EN.m[i];else{const k=e.matches("figcaption,.facts h3")?e.querySelector("span")?.outerHTML||"":"";e.innerHTML=k+escH(d.m[i])}});
+  LISTS.forEach((s,i)=>{const e=first(s);if(e)e.innerHTML=en?EN.u[i]:d.u[i].map(t=>`<li><span>${t}</span></li>`).join("")});
+  $q(".hero h1").innerHTML=en?EN.h1:d.h1.map(t=>`<span>${escH(t)}</span>`).join("");
+  $q("#faqs").innerHTML=en?EN.faq:d.faq.map(f=>`<details><summary>${escH(f[0])}</summary><p style="white-space:pre-line">${escH(f[1])}</p></details>`).join("");
+  $q("#faq .lede").innerHTML=en?EN.contact:escH(d.contact).replace("%1$s",'<a href="mailto:dailytenure@gmail.com">dailytenure@gmail.com</a>');
+  document.title=en?EN.title:"Daily Tenure: "+d.h1.join(" ");names=en?EN.names:d.names;$q("#theme").setAttribute("aria-label",en?"Dark theme":d.theme);
+  Object.assign(PL,en?EN.pl:d.pl);$("y-voice-t").textContent=(yVoice?"✓ ":"")+PL.hear;
+  /* the yoga demo speaks the page language too */
+  if(!en&&!CUES[c]){CUES[c]={code:SAY[c]||c,...d.cues};$("y-langs").append(el(`<button type="button" data-lang="${c}" aria-pressed="false">${$q("#lang").selectedOptions[0].textContent}</button>`))}
+  yLang=c;ySec.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===c));setRunning(S.running);yt.cue.textContent=cueText(S.stage);
+  $$('a[href^="help.html"]').forEach(a=>a.href=en?"help.html":"help.html?lang="+loc);
+  cap();setHour(hour);if(save){try{localStorage.setItem("dt-lang",c)}catch(e){}const u=new URL(location);u.searchParams.set("lang",loc);history.replaceState(null,"",u)}};
+ if(c==="en")return use();if(HOME_LANG[c])return use(HOME_LANG[c]);
+ const s=document.createElement("script");s.src="home-lang/"+c+".js";s.onload=()=>use(HOME_LANG[c]);s.onerror=()=>{want="en";$q("#lang").value="en"};document.head.append(s)}
+$q("#lang").onchange=e=>setLang(e.target.value,true);
+
+/* ---- start ---- */
+const solid=()=>nav.classList.toggle("solid",scrollY>40);addEventListener("scroll",solid,{passive:true});solid();
+sizeStars();addEventListener("resize",sizeStars);new IntersectionObserver(e=>skySeen=e[0].isIntersecting).observe($q("#top"));
+(function loop(t){if(skySeen)drawStars(t);requestAnimationFrame(loop)})(0);
+const n0=new Date,now=n0.getHours()+n0.getMinutes()/60;setHour(calm?now:0);cap();
+addEventListener("load",()=>NODES.forEach(need));
+let L="";try{L=localStorage.getItem("dt-lang")||""}catch(e){}
+const l0=norm(new URLSearchParams(location.search).get("lang"))||L||(navigator.languages||[]).map(norm).find(Boolean)||"en";if(l0!=="en")setLang(l0);else $q("#lang").value="en";
+if(!calm)setTimeout(()=>travel(now,Math.max(1600,now*170),0,true),300);
+})();
 
 </script>
 </body>
