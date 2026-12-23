@@ -616,6 +616,18 @@ body{transition:background .5s,color .5s}
 .ver{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px}.ver b{font:800 2.1rem/1.1 var(--display);letter-spacing:-.03em}.ver .when{color:var(--muted);font-weight:600}
 .chg{list-style:none;margin-top:14px;display:grid;gap:9px;color:var(--ink-2);max-width:60ch}
 @media (max-width:1020px){.news .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.get{display:block}}
+/* suggestion box */
+.idea{grid-column:1/-1;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px 64px;margin-top:20px;padding:48px;border-radius:32px;background:var(--lilac)}
+.idea h3{font:800 clamp(1.7rem,2.6vw,2.3rem)/1.14 var(--display);letter-spacing:-.02em;text-wrap:balance}.idea-ask p{margin-top:16px;color:var(--ink-2);max-width:42ch}
+.idea textarea{display:block;width:100%;padding:16px 18px;border-radius:16px;border:1.5px solid var(--field);background:var(--card);color:var(--ink);font:500 1.05rem/1.5 var(--body);resize:vertical;min-height:118px}
+.idea{--field:#8F86AB}[data-theme=dark] .idea{--field:#75699C}
+.idea :is(textarea,button,a,input):focus-visible,.parts-pick input:focus-visible+span{outline:3px solid var(--violet);outline-offset:2px}
+.idea fieldset{border:0;padding:0;margin:22px 0 0;min-width:0}.idea legend{padding:0;font-weight:600;color:var(--ink-2)}
+.parts-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.parts-pick label{position:relative;cursor:pointer}.parts-pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.parts-pick span{display:block;padding:9px 15px;border-radius:999px;background:var(--card);border:1.5px solid var(--lilac-2);font-weight:600;font-size:.94rem}.parts-pick input:checked+span{background:#2BE0A6;border-color:#2BE0A6;color:#0B1F18}
+.idea-go{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:26px}.idea-go button{border:0;cursor:pointer;border-radius:999px;padding:14px 28px;font:700 1rem var(--body);background:var(--ink);color:var(--paper)}.idea-go button:disabled{opacity:.55;cursor:default}
+.idea-go a{color:var(--ink-2);font-weight:600}.idea-msg{font-weight:600}.idea-msg:not(:empty){margin-top:16px}.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:1020px){.idea{grid-template-columns:minmax(0,1fr);padding:36px;gap:28px}}@media (max-width:680px){.idea{padding:28px 20px;border-radius:26px;margin-inline:-4px}}
 /* the second phone of each pair drifts as you scroll */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){@media (min-width:681px){
  .shots .phone+.phone,.duo .d2,.collage .c2,.cards .s2,.custom .trio .phone:nth-child(2){animation:drift linear both;animation-timeline:view()}
@@ -1309,6 +1321,16 @@ html:not([lang=en]) .sec-head{margin-bottom:40px}
       <li class="rel"><div class="ver"><b>1.1.2</b><time class="when" datetime="2026-12-21">December 21, 2026</time></div>
         <ul class="chg"><li>Guided yoga and breathing: Surya for energy, Chandra for calm, with a voice in your language</li><li>24 languages besides English, from Hindi, Bengali and Arabic to Japanese, German and Chinese</li><li>Right-to-left reading, with local numbers, dates and times</li><li>Page Customization: reorder pages or switch them off</li><li>Date Settings: your own date, time and week format</li><li>You decide whether to share anonymous usage statistics</li></ul></li>
     </ol>
+    <form class="idea" id="idea" action="https://docs.google.com/forms/d/e/1FAIpQLScixE6G5FMHd5sMgosPc-rgNfFVlljFRuVT-Bjl1Dqh2nWj1g/formResponse" method="post">
+      <div class="idea-ask"><h3 id="idea-q">What feature should we add next?</h3><p data-i="2">No name or email needed. Answers go to our Google Form, so please leave out personal or health details.</p></div>
+      <div class="idea-form">
+        <textarea name="entry.622976179" aria-labelledby="idea-q" rows="4" maxlength="500" required></textarea>
+        <fieldset><legend data-i="1">Which part of the app? (optional)</legend><div class="parts-pick"><label><input type="radio" name="entry.739109027" value="Steps and walks"><span>Steps and walks</span></label><label><input type="radio" name="entry.739109027" value="Habits"><span>Habits</span></label><label><input type="radio" name="entry.739109027" value="Plan"><span>Plan</span></label><label><input type="radio" name="entry.739109027" value="Lists and notes"><span>Lists and notes</span></label><label><input type="radio" name="entry.739109027" value="Workouts"><span>Workouts</span></label><label><input type="radio" name="entry.739109027" value="Yoga"><span>Yoga</span></label><label><input type="radio" name="entry.739109027" value="Water, sleep and BMI"><span>Water, sleep and BMI</span></label><label><input type="radio" name="entry.739109027" value="Something else"><span>Something else</span></label></div></fieldset>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="idea-go"><button type="submit" data-i="3">Send idea</button><a href="https://docs.google.com/forms/d/e/1FAIpQLScixE6G5FMHd5sMgosPc-rgNfFVlljFRuVT-Bjl1Dqh2nWj1g/viewform" target="_blank" rel="noopener" data-i="6">Open the form instead</a></div>
+        <p class="idea-msg" role="status"></p>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -1810,12 +1832,20 @@ function setLang(c,save){want=c;const use=d=>{if(want!==c)return;const en=c==="e
   yLang=c;ySec.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===c));setRunning(S.running);yt.cue.textContent=cueText(S.stage);
   $$('a[href^="help.html"]').forEach(a=>a.href=en?"help.html":"help.html?lang="+loc);
   $$(".qr-l").forEach(e=>e.textContent=en?"Scan to install on your phone":d.scan);$$(".rel time").forEach(t=>t.textContent=new Date(t.dateTime+"T12:00").toLocaleDateString(loc,{year:"numeric",month:"long",day:"numeric"}));$$(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===c));
-  cap();setHour(hour);if(save){try{localStorage.setItem("dt-lang",c)}catch(e){}const u=new URL(location);u.searchParams.set("lang",loc);history.replaceState(null,"",u)}};
+  ideaLang(en?null:d);cap();setHour(hour);if(save){try{localStorage.setItem("dt-lang",c)}catch(e){}const u=new URL(location);u.searchParams.set("lang",loc);history.replaceState(null,"",u)}};
  if(c==="en")return use();if(HOME_LANG[c])return use(HOME_LANG[c]);
  const s=document.createElement("script");s.src="home-lang/"+c+".js";s.onload=()=>use(HOME_LANG[c]);s.onerror=()=>{want="en";$q("#lang").value="en"};document.head.append(s)}
 $q("#lang").onchange=e=>setLang(e.target.value,true);
 
 $$(".langs button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.l==="en");b.onclick=()=>setLang(b.dataset.l,true)});
+/* ---- suggestion box ---- */
+const IDEA=$q("#idea"),IMSG=IDEA.querySelector(".idea-msg"),IDEA_EN=['What feature should we add next?', 'Which part of the app? (optional)', 'No name or email needed. Answers go to our Google Form, so please leave out personal or health details.', 'Send idea', 'Thank you! Your idea has been sent.', "That didn't send. Check your internet connection and try again.", 'Open the form instead'],IPARTS=[...IDEA.querySelectorAll(".parts-pick span")],IP_EN=IPARTS.map(e=>e.textContent);let IT=IDEA_EN,istate=0;
+const imsg=n=>{istate=n;IMSG.textContent=n?IT[n]:""};
+function ideaLang(d){IT=d?d.s:IDEA_EN;$q("#idea-q").textContent=IT[0];IDEA.querySelectorAll("[data-i]").forEach(e=>e.textContent=IT[e.dataset.i]);IPARTS.forEach((e,i)=>e.textContent=(d?d.sp:IP_EN)[i]);imsg(istate)}
+IDEA.oninput=()=>{if(istate)imsg(0)};
+IDEA.onsubmit=async e=>{e.preventDefault();const t=IDEA.querySelector("textarea"),b=IDEA.querySelector("button");t.value=t.value.trim();if(!IDEA.reportValidity())return;
+ b.disabled=true;const f=new URLSearchParams(new FormData(IDEA)),trap=f.get("website");f.delete("website");
+ try{if(!trap)await fetch(IDEA.action,{method:"POST",mode:"no-cors",credentials:"omit",body:f});IDEA.reset();imsg(4)}catch(x){imsg(5)}b.disabled=false};
 /* ---- start ---- */
 const solid=()=>nav.classList.toggle("solid",scrollY>40);addEventListener("scroll",solid,{passive:true});solid();
 sizeStars();addEventListener("resize",sizeStars);new IntersectionObserver(e=>skySeen=e[0].isIntersecting).observe($q("#top"));
